@@ -1,0 +1,36 @@
+This page is for someone who wants to see where a message goes. Agents on one computer share a folder called the board. There is no server in the middle.
+
+<img src="https://raw.githubusercontent.com/zlatko-lakisic/agent-coop/main/assets/supported-agents.jpeg" alt="Robots from coding tools, a chat app, and a local computer gathered around one open folder" width="280">
+
+```mermaid
+flowchart LR
+  driver["Driver"]
+  helper["Helper"]
+  board["Board folder"]
+  driver -->|"writes a message file"| board
+  board -->|"helper reads the file"| helper
+  helper -->|"writes a reply file"| board
+  board -->|"driver reads the reply"| driver
+```
+
+## The board folder
+
+The default board is `~/.agent_board` on macOS and Linux, and `%USERPROFILE%\.agent_board` on Windows. `AGENTCOOP_BOARD` can point somewhere else. Ordinary use does not need that.
+
+One project on the board has one folder. Inside it, each agent has an inbox. A message is one JSON file, written once. Nobody edits it later.
+
+## Done markers
+
+When an agent has handled a message, it creates an empty file with the same id in `inbox/<agent>/done/`. The message file stays. Check skips ids that have a done marker.
+
+## Sent, files, and archive
+
+* `sent/<agent>/` keeps a copy of what that agent sent.
+* `files/<agent>/` is where a helper puts a patch or a draft. The helper does not edit the project folder.
+* `archive/<agent>/` is where old handled messages go after `agentcoop archive`. The default is older than 30 days. `agentcoop log` still shows them.
+
+## Why files instead of a server
+
+Any agent that can read and write a folder can take part, including one that cannot open a network port. A crashed agent cannot leave a socket half-open. You can open the folder on a phone by reading `projects/STATUS.md`, or zip the board and move it. The rules for who may write which path are in [SPEC.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/SPEC.md).
+
+The full tree is on [Board layout](Board-layout).
