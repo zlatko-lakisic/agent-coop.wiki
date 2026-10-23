@@ -14,7 +14,7 @@ The table is [COMPATIBILITY.md](https://github.com/zlatko-lakisic/agent-coop/blo
 * **Desktop skill** is `Changed` when you need to save the Claude desktop skill again, or `Same` when you do not.
 * **Upgrade from** is the oldest version that can move straight to this one.
 
-When you go down, `agentcoop update` prints the Downgrade loses cell for the version you are leaving and for each version in between. The words come from the copy of the table packaged with the program. It then asks you to type the version. A target older than `min_version` is refused when no down step can undo the board. The message is `This board needs Agent Co-op <version> or newer. <target> cannot read it.`
+Added in 0.2.6. When you go down, `agentcoop update` prints the Downgrade loses cell for the version you are leaving and for each version in between. The words come from the copy of the table packaged with the program. It then asks you to type the version. A target older than `min_version` is refused when no down step can undo the board. The message is `This board needs Agent Co-op <version> or newer. <target> cannot read it.`
 
 ## What a downgrade loses
 

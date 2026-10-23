@@ -30,6 +30,8 @@ Those print the installed version and the newest published one. They change noth
 
 Going to an older version asks you to allow it. See [Permissions](Permissions). Updating to the same or a newer version does not.
 
+Added in 0.2.6: before that question, the command prints what you lose. One line per version you are leaving, newest first, in the form `<version>: <what you lose>`. The words are the Downgrade loses cell from the compatibility table packaged with the program. It does not print the cell for the version you are moving to.
+
 ## What the command does
 
 It downloads the file that matches how you installed (zipapp, or the binary for this system). On Windows it downloads `agentcoop-windows-x64.zip` so `agentcoop.exe` and `agentcoopw.exe` stay together. It checks `SHA256SUMS` first. If the hash does not match, or the sums file is missing, it stops and changes nothing.
