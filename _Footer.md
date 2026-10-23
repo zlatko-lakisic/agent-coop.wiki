@@ -1,0 +1,1 @@
+[Repository](https://github.com/zlatko-lakisic/agent-coop) · [Releases](https://github.com/zlatko-lakisic/agent-coop/releases) · [SPEC.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/SPEC.md) · [Apache License 2.0](https://github.com/zlatko-lakisic/agent-coop/blob/main/LICENSE), copyright 2026 Zlatko Lakisic
