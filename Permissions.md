@@ -17,6 +17,7 @@ These are self actions. The agent does them when you ask in its chat:
 * Uninstall, with `uninstall --agent` (the board is moved, not deleted)
 * Update to the same or a newer version
 * Turn update checks on or off
+* Pin or unpin a shared file you sent, or any shared file when you are the driver
 
 ## Confirmation
 
@@ -29,6 +30,7 @@ These affect other agents or the whole computer. Agent Co-op asks you to allow t
 * Disconnect an agent
 * Change the driver's allowed shell commands
 * Install an older version, including rollback
+* Allow one shared file that is over the size limit, or that is a program or a script. In a terminal you type `review`. There is no `--yes` for this. Approval is for that file only.
 
 An agent must not pass `--yes`. `--yes` is for you, in a terminal, when you already mean to allow it.
 

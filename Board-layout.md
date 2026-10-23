@@ -41,6 +41,7 @@ This page lists the board folder. One line each. It is the layout after setup, a
         ├── requests/<agent>/rejected/
         ├── sent/<agent>/        copies of messages this agent sent
         ├── files/<agent>/       patches and drafts
+        ├── files/shared/        copies of files sent with messages (added in 0.2.7)
         ├── archive/<agent>/msgs/
         ├── archive/<agent>/done/
         ├── context/             one file per context version

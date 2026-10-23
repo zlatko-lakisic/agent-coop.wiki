@@ -46,5 +46,9 @@ This page lists the keys in the three settings files. Do not edit them by hand. 
 | `board_format` | `1` | Board format. Added in 0.2.5. Missing means 1. |
 | `min_version` | `0.2.0` | Oldest version that can read this board. Added in 0.2.5. |
 | `update_check` | `true` | Daily new-version notice. Added in 0.2.5. `false` turns it off. |
+| `share_max_mb` | `200` | Largest file copied without asking you. Added in 0.2.7. Missing means 200. |
+| `share_keep_days` | `30` | Days to keep a shared file after its conversation is archived. Added in 0.2.7. Missing means 30. |
+| `share_hard_max_mb` | `4096` | Largest file even you can allow. Added in 0.2.7. Missing means 4096. |
+| `share_warn_total_gb` | `10` | Warn when one project's shared files pass this size. Nothing is deleted. Added in 0.2.7. Missing means 10. |
 
-Unknown keys are ignored by 0.2.0 through 0.2.4, which is why 0.2.5 can add the last three without a new board format.
+Unknown keys are ignored, so an older version still opens the board. The share settings are optional. A board that does not have them uses these defaults.

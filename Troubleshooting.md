@@ -56,6 +56,14 @@ This page is one short section per problem: what you see, why it happens, and wh
 
 **Do:** Read the `.reason.txt` file. Fix the answer in a new outbox file. Do not edit `outbox/<agent>/sent/`.
 
+## A helper cannot open my attachment
+
+**You see:** You attached a screenshot or another file from the project. The helper says it cannot open that path.
+
+**Why:** The path pointed at the project folder. Some helpers, including the Claude desktop app, can read the board's `projects` folder and not the project itself.
+
+**Do:** Send the file again. Agent Co-op copies it onto the board, under that project's `files/shared/` folder, and the message points at the copy. The check lists the kind, the size, and the description. See [Sharing files](Sharing-files).
+
 ## My helper's later answers never reached the driver
 
 **You see:** The first answer arrived. A correction written later never showed up, and `sent/` still looked fine.

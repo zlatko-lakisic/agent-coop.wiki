@@ -22,6 +22,7 @@
 ## How it works
 
 * [How it works](How-it-works)
+* [Sharing files](Sharing-files)
 * [Roles](Roles)
 * [Projects](Projects)
 * [Context and progress](Context-and-progress)

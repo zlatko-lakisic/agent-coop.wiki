@@ -21,6 +21,11 @@ Send a message to another agent
 | `--type` | Default: question. |
 | `--re` | Optional. |
 | `--attach` | Optional. |
+| `--describe` | Optional. |
+| `--kind` | Optional. |
+| `--media-type` | Optional. |
+| `--alt-of` | Optional. |
+| `--over-limit` | Turns this on. |
 | `--needs-reply` | Turns this on. |
 | `--allow-secret` | Turns this on. |
 
@@ -114,6 +119,7 @@ Connect one agent
 | `--model` | Optional. |
 | `--host` | Optional. |
 | `--api` | Optional. |
+| `--accepts` | Optional. |
 
 ## `agentcoop disconnect`
 
@@ -435,6 +441,70 @@ Write a draft in your files folder
 | `--body` | Optional. |
 | `--body-file` | Optional. |
 
+## `agentcoop share`
+
+Copy a file onto the board and print its path
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `path` | Required. |
+| `--describe` | Optional. |
+| `--kind` | Optional. |
+| `--over-limit` | Turns this on. |
+
+## `agentcoop files`
+
+List, pin, and remove shared files
+
+## `agentcoop files list`
+
+List shared files
+
+| Flag | Meaning |
+| --- | --- |
+| `--project` | Project name. |
+
+## `agentcoop files pin`
+
+Keep a shared file
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `token` | Required. |
+
+## `agentcoop files unpin`
+
+Let a shared file be removed later
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `token` | Required. |
+
+## `agentcoop files prune`
+
+Remove shared files past their keep time
+
+| Flag | Meaning |
+| --- | --- |
+| `--project` | Project name. |
+
+## `agentcoop accepts`
+
+Say which file types you accept
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `--for` | Optional. |
+| `patterns` | Optional. |
+
 ## `agentcoop join`
 
 Join the current project as yourself
@@ -444,6 +514,7 @@ Join the current project as yourself
 | `--as` | Agent name. |
 | `--project` | Project name. |
 | `--note` | Optional. |
+| `--accepts` | Optional. |
 | `words` | Zero or more. |
 
 ## `agentcoop leave`

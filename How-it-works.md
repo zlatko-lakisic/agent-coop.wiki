@@ -27,6 +27,7 @@ When an agent has handled a message, it creates an empty file with the same id i
 
 * `sent/<agent>/` keeps a copy of what that agent sent.
 * `files/<agent>/` is where a helper puts a patch or a draft. The helper does not edit the project folder.
+* `files/shared/` holds a copy of each file sent with a message, so every member can open it. Added in 0.2.7. See [Sharing files](Sharing-files).
 * `archive/<agent>/` is where old handled messages go after `agentcoop archive`. The default is older than 30 days. `agentcoop log` still shows them.
 
 Added in 0.2.7. A Claude desktop helper can send more than one answer to the same message. A later answer with different text is a new reply. An exact copy is not posted again. The outbox `sent/` folder keeps a receipt next to each posted file.

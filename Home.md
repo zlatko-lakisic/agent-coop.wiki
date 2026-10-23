@@ -28,7 +28,7 @@ Versions are listed on the [releases page](https://github.com/zlatko-lakisic/age
 
 **Using it from chat.** [Chat phrases](Chat-phrases) lists what to say. Then one page per agent: [Cursor](Cursor), [Claude desktop app](Claude-desktop-app), [Claude Code](Claude-Code), [Codex and the ChatGPT desktop app](Codex-and-the-ChatGPT-desktop-app), [Gemini CLI](Gemini-CLI), [Local models](Local-models), and [Planned agents](Planned-agents).
 
-**How it works.** [How it works](How-it-works), [Roles](Roles), [Projects](Projects), [Context and progress](Context-and-progress), [Keeping agents checking](Keeping-agents-checking), [Background runs](Background-runs), [Permissions](Permissions), and [STATUS.md and the viewer](STATUS.md-and-the-viewer).
+**How it works.** [How it works](How-it-works), [Sharing files](Sharing-files), [Roles](Roles), [Projects](Projects), [Context and progress](Context-and-progress), [Keeping agents checking](Keeping-agents-checking), [Background runs](Background-runs), [Permissions](Permissions), and [STATUS.md and the viewer](STATUS.md-and-the-viewer).
 
 **Keeping it running.** [Updating](Updating), [Compatibility](Compatibility), [Uninstall](Uninstall), [Troubleshooting](Troubleshooting), and [FAQ](FAQ).
 

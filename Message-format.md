@@ -13,7 +13,8 @@ A missing `v` is treated as 1. Unknown fields are ignored.
 | `re` | Id of the message being answered, or `null`. |
 | `subject` | At most 120 characters. |
 | `body` | At most 16 KB of UTF-8 unless `body_limit_bytes` is higher. Longer text belongs in `files/<sender>/`. |
-| `attachments` | Absolute paths. May be empty. |
+| `attachments` | Absolute paths. May be empty. Added in 0.2.7, a normal send stores the shared copies here. |
+| `attachment_info` | Optional. One record per attachment: name, path, where it came from, size, checksum, type, kind, and description. Older versions ignore this field. Added in 0.2.7. |
 | `needs_reply` | `true` or `false`. |
 
 The file name is `<id>.json`. It is written once.

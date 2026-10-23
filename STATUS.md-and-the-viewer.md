@@ -10,6 +10,7 @@ It shows:
 * Whether the schedule is on, and how many minutes apart
 * When the last round ran
 * For each project: folder, driver, helpers, the first progress line, whether checking is on, and one line per agent about watching
+* Added in 0.2.7: the shared-file limit, the last few shared files, and any file waiting for approval
 * Added in 0.2.5: the installed version, and a line when a newer published version was seen
 * Added in 0.2.5: a line when the Claude desktop skill changed and needs to be saved again
 
@@ -26,5 +27,7 @@ agentcoop ui
 It opens a page on this computer only. It binds to `127.0.0.1`, puts a random token in the URL, and refuses any other address. Anyone who does not have the token gets: `This page needs the token from the agentcoop ui command.`
 
 It stops after 30 minutes with no requests, when you close it, or when you press Ctrl+C. Agents do not use this page. It is for you.
+
+Added in 0.2.7. Shared images show as thumbnails. Video and audio use the browser's player. Other shared files are links with the size and type. Those files are served only from the project's shared folder.
 
 The confirm page, when a window cannot open, is a different short-lived page. See [Permissions](Permissions).

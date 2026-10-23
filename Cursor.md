@@ -26,6 +26,8 @@ Added in 0.2.7. Adding Cursor to a project installs a stop hook in the project's
 
 The hook file contains this computer's board path, so Agent Co-op adds `.cursor/hooks.json` to `.gitignore`. Hooks you already had in that file stay. The ignore line hides the whole file from git.
 
+Added in 0.2.7. A file you attach is copied onto the board, so a helper that can only see the board can open it. Files up to 200 MB are copied. For a bigger file, ask the person. Do not split it, compress it to get under the limit, or point at the project path. See [Sharing files](Sharing-files).
+
 ## Keep checking
 
 Added in 0.2.4, and changed in 0.2.7. After you say "Start working", the Cursor driver starts `agentcoop cursor-loop` in the background and watches for the line `AGENT_LOOP_TICK_board`. A tick names new mail. While a task is still working or blocked, another tick arrives at the same interval as `agentcoop start --every` (5 minutes unless you changed it). Helpers still use `agentcoop watch`.

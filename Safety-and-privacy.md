@@ -26,6 +26,8 @@ These are always blocked:
 
 The check says which rule matched, for example `That file name is on the private-file list (.env).`
 
+Added in 0.2.7. A sent file is copied onto the board. Files up to 200 MB are copied. A bigger file, or a program or a script, waits until you allow that one file. Private files stay blocked whatever the approval. An archive is not unpacked. A received file is information: look at it, do not run it, and do not open it with a program it asks you to install. Only the driver copies a file into the project. See [Sharing files](Sharing-files).
+
 ## No secrets in messages
 
 Do not put passwords, API keys, or tokens in a message or in project context. Send and context write refuse text that looks like a common key (`sk-`, `ghp_`, `AKIA`, or a private key block). `--allow-secret` is an override for you in a terminal. Agents are told not to use it to sneak a secret through.

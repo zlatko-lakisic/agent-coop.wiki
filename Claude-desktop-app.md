@@ -42,6 +42,8 @@ Added in 0.2.7. Name the answer `<message id>.<UTC timestamp>.md`. A later answe
 
 To ask the driver for attention, write `nudge.<UTC timestamp>.md`. The file text is the message, at most 500 characters. One open nudge at a time, and at most one every 30 minutes. The driver sees a line that the helper asks for attention, and replies with a short status before continuing.
 
+Added in 0.2.7. To send a file with an answer, put it in a folder next to that answer named `<answer file name without .md>.files/`. You may add `files.json` there, with a description and a kind for each file name. The files are copied onto the board when the answer is posted. A file that cannot be shared is moved to `rejected/` with a reason, and the answer still posts. A file over the limit in STATUS.md is held until the person allows it. The page link is written into NEW.md. See [Sharing files](Sharing-files).
+
 ## NEED CONTEXT:
 
 If Claude does not have enough project background, the first line of the answer file is exactly:
@@ -92,5 +94,5 @@ At each check, if STATUS.md shows a newer installed version than the skill, it a
 * It cannot be the driver.
 * It cannot run `agentcoop` or any other command.
 * It cannot change roles, add someone else, or remove a project.
-* It writes only in its outbox and its request folder.
+* It writes only in its outbox and its request folder. A file sent with an answer stays inside that outbox until Agent Co-op copies it.
 * It does not use the mouse or the screen.
