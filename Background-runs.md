@@ -12,6 +12,8 @@ Say:
 
 `start` turns the timer on. The default gap is 5 minutes (`--every 5`). `stop` turns it off. `now` runs one round immediately. An agent starts only when it has mail.
 
+Added in 0.2.7. When a Cursor driver's chat is not watching, the round leaves its mail in place. STATUS.md says `cursor is not watching` and tells you to say Start working. Say "Run the driver in the background when the chat is idle" if you want the headless run instead. Claude Code and the other tools still start when they have mail.
+
 From a temporary board before start:
 
 ```text

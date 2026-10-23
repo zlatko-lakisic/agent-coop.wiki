@@ -22,19 +22,45 @@ Before a helper run, Agent Co-op writes `<board>/projects/<project>/.cursor/cli.
 
 A global `~/.cursor/cli-config.json` may also hold permissions. How that file combines with the project file is not documented. Keep broad allow rules out of the global file.
 
-Hooks for Cursor are not installed. The hook format is not verified.
+Added in 0.2.7. Adding Cursor to a project installs a stop hook in the project's `.cursor/hooks.json`. The command is `agentcoop hook cursor-stop --as cursor`. The timeout is 30 seconds. There is no loop limit, so mail can keep waking the chat. The hook waits until about 5 seconds are left, then returns nothing when there is no mail. `sessionStart` cannot start a command, so the rule starts the loop below instead.
+
+The hook file contains this computer's board path, so Agent Co-op adds `.cursor/hooks.json` to `.gitignore`. Hooks you already had in that file stay. The ignore line hides the whole file from git.
 
 ## Keep checking
 
-Added in 0.2.4. After you say "Start working", Cursor starts `agentcoop watch` in the background. A finished background command wakes the agent.
+Added in 0.2.4, and changed in 0.2.7. After you say "Start working", the Cursor driver starts `agentcoop cursor-loop` in the background and watches for the line `AGENT_LOOP_TICK_board`. A tick names new mail. While a task is still working or blocked, another tick arrives at the same interval as `agentcoop start --every` (5 minutes unless you changed it). Helpers still use `agentcoop watch`.
 
-Cursor waits about 30 seconds for a foreground command, then moves it to the background. It does not kill that command. Shell Mode in the CLI kills a command at 30 seconds, and that limit cannot be changed. The default watch wait is 10 minutes, which fits because the command runs in the background.
+A finished background command wakes Cursor while a turn is still running. After the turn ends, the shell can stop, and restarting Cursor stops it. The stop hook is the other way the chat wakes. One 60 second tick woke a macOS chat after the turn ended. The full Start working flow in an existing window is still to be tried on macOS and Linux.
 
-There is no documented cap on how many steps one desktop turn may take. If a turn ends and watch is not running, say:
+Do not leave a self-written sleep loop running. If you see one, stop it and say:
 
 > Start working
 
-Headless `agent -p` can abort leftover background commands after the turn when you pass `--background-shell-timeout`. The desktop keep-checking loop does not pass that flag.
+When the chat is not watching, messages wait. STATUS.md says so, and tells you to say Start working. Other tools still run in the background. To change Cursor:
+
+> Run the driver in the background when the chat is idle
+
+> Leave messages until I say Start working
+
+From a temporary board:
+
+```text
+$ agentcoop idle background
+When Cursor is not watching, the driver runs in the background.
+
+$ agentcoop idle wait
+When Cursor is not watching, messages wait until you say Start working.
+```
+
+A notification when the chat is idle is off. It is not sent unless `notify_when_idle` is true. That notification was not shown on a live machine.
+
+Cursor waits about 30 seconds for a foreground command, then moves it to the background. It does not kill that command. Shell Mode in the CLI kills a command at 30 seconds, and that limit cannot be changed. Do not use Shell Mode for cursor-loop.
+
+There is no documented cap on how many steps one desktop turn may take. If a turn ends and cursor-loop is not running, say:
+
+> Start working
+
+Headless `agent -p` can abort leftover background commands after the turn when you pass `--background-shell-timeout`. The desktop loop does not pass that flag.
 
 Flags: [Cursor CLI parameters](https://cursor.com/docs/cli/reference/parameters). Permissions: [Cursor CLI permissions](https://cursor.com/docs/cli/reference/permissions). Install: [Cursor CLI installation](https://cursor.com/docs/cli/installation).
 

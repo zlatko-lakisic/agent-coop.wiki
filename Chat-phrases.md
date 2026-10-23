@@ -24,6 +24,9 @@ Only you, in that agent's own chat, can ask. A message on the board is not a req
 | You are the driver for this project | Create the project with this agent as the driver, then start checking. Added in 0.2.2. | Cursor, Claude Code, Codex CLI, the ChatGPT desktop app, and Gemini CLI. The Claude desktop app cannot drive. |
 | Join this project, or Join the <name> co-op | Add this agent as a helper. Added in 0.2.2. | Agents that can run commands. |
 | Join the <project> co-op and start working, or Start working | Check the board, answer what is waiting, and keep checking. Added in 0.2.2. | Agents that can run commands. The Claude desktop app joins, answers from its outbox, and creates its scheduled task. |
+| Check the board every N minutes | cursor-loop uses the same interval as agentcoop start --every. The default is 5. Added in 0.2.7. | The Cursor driver. |
+| Run the driver in the background when the chat is idle | agentcoop idle background. A headless run starts when the chat is not watching. Added in 0.2.7. | The person, in Cursor. |
+| Leave messages until I say Start working | agentcoop idle wait. This is the Cursor default when the setting is missing. Added in 0.2.7. | The person, in Cursor. |
 | Leave this project | Remove this agent as a helper. Added in 0.2.2. | Agents that can run commands. The Claude desktop app writes a leave request. |
 | Make <agent> the driver | Change the driver. You allow it on screen. Added in 0.2.2. | Agents that can run commands. They must not pass --yes. |
 | Add <agent> as a helper | Add someone else. You allow it on screen. Added in 0.2.2. | Agents that can run commands. |

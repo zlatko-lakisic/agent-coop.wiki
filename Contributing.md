@@ -50,7 +50,7 @@ A daily workflow checks the public wiki for drift. It does not block pull reques
 
 ## Releases
 
-Zlatko tags releases himself. Do not create a tag. The release workflow runs when a tag matching `v*` is pushed. It builds the zipapp, the binaries, `SHA256SUMS`, and the GitHub release.
+Zlatko tags releases himself. Do not create a tag. A tag must point at a commit that is on main. On the GitHub release page, the target is main. The release workflow runs when a tag matching `v*` is pushed. It builds the zipapp, the binaries, `SHA256SUMS`, and the GitHub release.
 
 ## The compatibility skill
 

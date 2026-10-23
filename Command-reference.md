@@ -356,6 +356,33 @@ Wait for new mail, or stop and start checking for a project
 | `watch_action` | stop sets the project flag, start clears it. Optional. |
 | `--timeout` | Default: 10. |
 
+## `agentcoop cursor-loop`
+
+Keep an open Cursor chat checking the board
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `loop_action` | stop ends the loop. Optional. |
+
+## `agentcoop hook`
+
+Answer a Cursor hook
+
+| Flag | Meaning |
+| --- | --- |
+| `hook_name` | cursor-stop. Required. |
+| `--as` | Agent name. |
+
+## `agentcoop idle`
+
+Choose what happens when Cursor is not watching
+
+| Flag | Meaning |
+| --- | --- |
+| `idle_mode` | Required. One of: wait, background. |
+
 ## `agentcoop start`
 
 Turn on background checks

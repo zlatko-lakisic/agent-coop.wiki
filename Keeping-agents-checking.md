@@ -16,9 +16,13 @@ A driver with a task in progress does not block on watch. It checks between step
 
 Added in 0.2.5: if `bin/VERSION` changes while watch is running, watch exits 5 and prints `Agent Co-op was updated to <version>. Run agentcoop watch again.` The skill tells the agent to start watch again, so it picks up the new program.
 
-## Cursor background commands
+## Cursor
 
-Cursor starts watch in the background. A command that exits wakes the agent. Details and the 30 second foreground wait are on [Cursor](Cursor).
+Added in 0.2.7. The Cursor driver starts `agentcoop cursor-loop` instead of watch. The chat wakes when a line starting with `AGENT_LOOP_TICK_board` is printed, and only if Cursor is watching that output. A second loop is refused while the first heartbeat is fresh. Stop prints `Checking is stopped. cursor-loop has exited.` and the loop exits. If the installed program changes, the loop prints a tick that says to run `agentcoop cursor-loop` again, then exits.
+
+A project stop hook can wake the chat when that loop is gone. See [Cursor](Cursor).
+
+Say "Check the board every N minutes" to use the same interval as `agentcoop start --every`. The default is 5. cursor-loop reads it. You do not write a sleep loop.
 
 ## Claude desktop scheduled tasks
 
@@ -32,14 +36,16 @@ The Claude desktop app does not run watch. It creates a scheduled task in the ap
 
 A background round skips an agent whose watch heartbeat is under 3 minutes old. An open chat and the schedule do not answer the same mail. A heartbeat 3 minutes old or older does not skip the round. The skip is written to `logs/schedule/round.log`.
 
+Added in 0.2.7. A Cursor driver is left alone when its chat is watching, or when its stop hook ran within the progress interval. When the chat is not watching, the mail waits until you say Start working. `agentcoop idle background` makes that driver run in the background instead. `agentcoop idle wait` switches back. Other tools still run in the background when their chat is idle. STATUS.md names the waiting messages.
+
 ## Stop and start
 
 | You say | What happens |
 | --- | --- |
-| Stop, or Stop checking | That agent stops its own loop. Watch is not started again. |
+| Stop, or Stop checking | That agent stops its own loop. It does not start watch or cursor-loop again. |
 | Stop the co-op | The schedule turns off, and checking stops for every project. |
 | Start the co-op | The schedule turns on, and checking is allowed again. |
-| Start working | That agent checks now and starts watch again. |
+| Start working | That agent checks now. A Cursor driver starts cursor-loop. Other agents start watch. |
 | Check the board now | One background round, once. |
 
 From a temporary board:

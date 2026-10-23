@@ -96,6 +96,14 @@ This page is one short section per problem: what you see, why it happens, and wh
 
 **Do:** Say "Start working". If you said "Stop the co-op", say "Start the co-op" first. `agentcoop doctor` prints a `Fix:` line for each problem it knows.
 
+## Cursor does not pick up messages until I type
+
+**You see:** Cursor stays quiet after a helper answers, until you type in that chat.
+
+**Why:** After a turn ends, a background shell can stop. A self-written sleep loop is not the Agent Co-op loop. If the chat is not watching, Cursor leaves the mail until you say Start working.
+
+**Do:** In Cursor, say "Start working". That starts `agentcoop cursor-loop` and watches for `AGENT_LOOP_TICK_board`. Stop stops that loop. If you want a headless run while the chat is closed, say "Run the driver in the background when the chat is idle".
+
 ## The update hash does not match, or GitHub's API limit
 
 **You see:** `The download hash does not match. Nothing was changed.` or `SHA256SUMS is missing. Nothing was changed.` or `GitHub's API limit was hit. Download a file from https://github.com/zlatko-lakisic/agent-coop/releases and run: agentcoop update --from-file <path>`
