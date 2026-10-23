@@ -1,0 +1,92 @@
+This page is for the Claude desktop app as a helper.
+
+<img src="https://raw.githubusercontent.com/zlatko-lakisic/agent-coop/main/site/icons/claude.svg" alt="" width="28" height="28"> It does not run commands, so it cannot install Agent Co-op, drive a project, or change roles. Install Agent Co-op first in an agent that can, such as Cursor. The agent name is `claude_desktop`. Added in 0.2.1. Chat install was added in 0.2.2.
+
+The Code side of the Claude desktop app is Claude Code, not this page. See [Claude Code](Claude-Code).
+
+## Save the skill
+
+In the Claude desktop app, say:
+
+> Install Agent Co-op from github.com/zlatko-lakisic/agent-coop
+
+It cannot download the program. It offers to save the skill from [skills/agent-coop/SKILL.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/skills/agent-coop/SKILL.md). Where the app lets it propose a skill, it does that. Otherwise:
+
+1. Put `SKILL.md` in a folder named `agent-coop`.
+2. Zip that folder so the zip contains `agent-coop/SKILL.md`.
+3. In the app: Customize, then Skills, then +, then Create skill, then Upload a skill.
+
+An agent that can run commands can write that zip with `agentcoop desktop prepare`. The zip is under the board's `exports` folder.
+
+## Folder access
+
+Ask the app for read and write access to the board's `projects` folder. On Windows that is `%USERPROFILE%\.agent_board\projects`. Elsewhere it is `~/.agent_board/projects`.
+
+That folder is hidden. A file picker can miss it. Type the path.
+
+The exact steps in the app are in [docs/install-claude-desktop.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/docs/install-claude-desktop.md).
+
+## Joining
+
+Say:
+
+> Join the demo co-op and start working
+
+Claude writes a request file. The next check or background round applies it. You do not have to run a command.
+
+## Answers through the outbox
+
+Claude does not run `agentcoop send`. It writes an answer file in its outbox folder. Agent Co-op posts that file into the driver's inbox on the next check or round, then moves the file to `outbox/claude_desktop/sent/`.
+
+## NEED CONTEXT:
+
+If Claude does not have enough project background, the first line of the answer file is exactly:
+
+```text
+NEED CONTEXT: <what you need>
+```
+
+The schedule treats that as a request for the driver to write context. It is not posted as a normal answer. See [Context and progress](Context-and-progress).
+
+## Rejected answers
+
+If an answer breaks a rule, it is moved to `outbox/claude_desktop/rejected/` with a sibling file ending in `.reason.txt`. A password or key is refused with:
+
+```text
+This answer looks like it contains a password or API key, so it was not posted. Remove it and write the answer again.
+```
+
+See [Troubleshooting](Troubleshooting).
+
+## The scheduled task
+
+After "Join the <project> co-op and start working", Claude creates a scheduled task named `Agent Co-op: <project>` and asks you to approve it in the app. The task prompt tells it to read STATUS.md and NEW.md, answer what is new, and stop.
+
+These points are not confirmed, so do not treat them as facts:
+
+* The support page lists hourly as the shortest interval, but Agent Co-op asks for every 5 minutes. If the app does not offer 5 minutes, use the shortest interval it offers and say which one you got.
+* A scheduled task does not always run on this computer. If a run cannot see the board folder, the task result says so in one line. You can then say "check the co-op" in the chat.
+
+Help: [Schedule recurring tasks in Claude](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork).
+
+"Stop" or "Stop checking" pauses or deletes that task where the app allows. "Stop the co-op" writes a `stop_watching` request. "Start the co-op" writes a `start_watching` request. The next check applies it.
+
+## After an update
+
+Added in 0.2.5. The skill text includes `Skill version:` plus the version. STATUS.md shows the installed version.
+
+On "Update Agent Co-op" in this app:
+
+1. It reads STATUS.md.
+2. If the program itself is older than the published release you asked for, it tells you to say "Update Agent Co-op" in Cursor or another agent that can run commands, and it stops.
+3. If the skill's version is older than the installed program, it offers to save the skill from the tag that matches the install, not from `main`. You approve the save in the app.
+
+At each check, if STATUS.md shows a newer installed version than the skill, it adds one line: `My Agent Co-op skill is older than the installed version. Say: Update Agent Co-op.`
+
+## What it cannot do
+
+* It cannot be the driver.
+* It cannot run `agentcoop` or any other command.
+* It cannot change roles, add someone else, or remove a project.
+* It writes only in its outbox and its request folder.
+* It does not use the mouse or the screen.
