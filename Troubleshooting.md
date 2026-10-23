@@ -1,0 +1,97 @@
+This page is one short section per problem: what you see, why it happens, and what to say or do.
+
+## Cursor's agent command is not found
+
+**You see:** `agentcoop status` or doctor says Cursor cannot be started because its command was not found. A real status line looks like: `Claude Code: Claude Code cannot be started in the background because its command was not found.`
+
+**Why:** The `agent` command is not on PATH. It is usually installed into `~/.local/bin`. `cursor-agent` is the older name.
+
+**Do:** Install the Cursor CLI from [cursor.com/docs/cli/installation](https://cursor.com/docs/cli/installation), open a new terminal, and run `agent --version`. Then say "Start working" again.
+
+## Not signed in
+
+**You see:** `agentcoop status` or `agentcoop doctor` names a sign-in command. A background run that prints an authentication error is reported the same way. The message stays new. It does not count as a failed answer.
+
+**Why:** The tool's CLI has no saved login.
+
+**Do:** For Cursor, run `agent login`. For Claude Code, `claude auth login`. For Codex, `codex login`. For Gemini CLI, run `gemini` and choose Login with Google. Then check the board again.
+
+## Workspace trust
+
+**You see:** A scheduled Cursor run stops or asks about the folder.
+
+**Why:** Background Cursor runs pass `--trust` with `--workspace` set to the worktree or the project. They never pass `--force`. If trust still fails, the folder Cursor was given is not the one you expect, or a global permissions file is denying it. How `~/.cursor/cli-config.json` combines with `.cursor/cli.json` is not documented.
+
+**Do:** Open that folder in Cursor once and trust it. Keep broad allow rules out of the global file. See [Cursor](Cursor).
+
+## A console window pops up on Windows
+
+**You see:** A black console window flashes and takes focus, sometimes in the middle of a script that uses the mouse.
+
+**Why:** A scheduled task or a background round launched `agentcoop.exe`, which has a console. `agentcoopw.exe` is the no-console build. If it is missing from the board's `bin` folder, the console program is used.
+
+**Do:** Put both files from `agentcoop-windows-x64.zip` in `%USERPROFILE%\.agent_board\bin`. Say "Update Agent Co-op" so they are replaced together. See [Install on Windows](Install-on-Windows).
+
+## Gatekeeper
+
+**You see:** macOS says the app cannot be opened.
+
+**Why:** Release binaries are not signed or notarized yet.
+
+**Do:** System Settings, Privacy and Security, allow the app. Or run `python3 agentcoop.pyz setup` if Python is installed. See [Install on macOS](Install-on-macOS).
+
+## connect refuses because it thinks it is inside another agent
+
+**You see:** `This session looks like Claude Code, not Cursor. Nothing was changed.` Or: `This session looks like more than one tool. Nothing was changed.`
+
+**Why:** The environment has a variable that tool documents, such as `CLAUDECODE`, `GEMINI_CLI`, `CODEX_SANDBOX`, or `CODEX_THREAD_ID`. Connect will not install files for a different tool in that session. Cursor does not document a variable, so a session with none of these is accepted as whatever tool the agent named.
+
+**Do:** Run connect from a terminal that is not inside that agent, or say "Install Agent Co-op" in the agent that matches the variable.
+
+## A helper answer was refused
+
+**You see:** The driver never gets the answer. Doctor or status says `rejected answers` and a reason. The file is in `outbox/<agent>/rejected/`, next to `<file>.reason.txt`.
+
+**Why:** The answer broke a send rule. A password or key is refused with: `This answer looks like it contains a password or API key, so it was not posted. Remove it and write the answer again.`
+
+**Do:** Read the `.reason.txt` file. Fix the answer in a new outbox file. Do not edit `outbox/<agent>/sent/`.
+
+## The settings integrity check failed
+
+**You see:** `projects.json was changed outside agentcoop. Roles may not be what you set. Run: agentcoop project review`
+
+**Why:** Something edited `projects.json` without going through `agentcoop`. The saved hash no longer matches. Role changes pause (exit code 5) until you review.
+
+**Do:** Say "Accept the changed roles", or run `agentcoop project review`. `--accept` keeps the edit. `--restore` puts back the last good copy. Both ask you to allow them.
+
+## A confirmation timed out
+
+**You see:** `Nobody allowed the change in time, so nothing changed.`
+
+**Why:** The window or the page waited 2 minutes. Cancel is the default.
+
+**Do:** Ask again in that agent's chat and allow it within 2 minutes. See [Permissions](Permissions).
+
+## The Claude desktop scheduled task cannot see the board
+
+**You see:** The task result says it cannot see the board folder.
+
+**Why:** The app does not have the `projects` folder, or the task is not running on this computer. Whether a Claude scheduled task always runs on this computer is not confirmed.
+
+**Do:** Grant read and write access to the board's `projects` folder. It is hidden, so type the path. Then say "check the co-op" in the chat. See [Claude desktop app](Claude-desktop-app).
+
+## Messages are not picked up
+
+**You see:** Mail sits unread.
+
+**Why:** Checking was stopped, watch is not running, the agent is not a member, or the message has a done marker already. A background round also skips an agent whose heartbeat is under 3 minutes old.
+
+**Do:** Say "Start working". If you said "Stop the co-op", say "Start the co-op" first. `agentcoop doctor` prints a `Fix:` line for each problem it knows.
+
+## The update hash does not match, or GitHub's API limit
+
+**You see:** `The download hash does not match. Nothing was changed.` or `SHA256SUMS is missing. Nothing was changed.` or `GitHub's API limit was hit. Download a file from https://github.com/zlatko-lakisic/agent-coop/releases and run: agentcoop update --from-file <path>`
+
+**Why:** The file was not the one in `SHA256SUMS`, the sums file was not published, or GitHub refused the API call. The daily notice ignores this and tries again the next day. An update you asked for stops and changes nothing.
+
+**Do:** Download the asset and `SHA256SUMS` from the [releases page](https://github.com/zlatko-lakisic/agent-coop/releases). Check the hash. Then `agentcoop update --from-file <path>`. Put `SHA256SUMS` in the same folder, or in the parent folder.
