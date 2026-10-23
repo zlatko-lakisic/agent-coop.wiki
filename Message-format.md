@@ -9,7 +9,7 @@ A missing `v` is treated as 1. Unknown fields are ignored.
 | `ts` | UTC time, second precision, ending in `Z`. |
 | `project` | Project name. |
 | `sender`, `recipient` | Agent names. |
-| `type` | `question`, `answer`, `task`, `status`, `ack`, `patch`, or `context_request`. Unknown types are tolerated. |
+| `type` | `question`, `answer`, `task`, `status`, `ack`, `patch`, `context_request`, or `nudge`. Unknown types are tolerated. Added in 0.2.7, a nudge is a short request for the driver's attention. |
 | `re` | Id of the message being answered, or `null`. |
 | `subject` | At most 120 characters. |
 | `body` | At most 16 KB of UTF-8 unless `body_limit_bytes` is higher. Longer text belongs in `files/<sender>/`. |

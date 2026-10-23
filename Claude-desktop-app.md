@@ -38,6 +38,10 @@ Claude writes a request file. The next check or background round applies it. You
 
 Claude does not run `agentcoop send`. It writes an answer file in its outbox folder. Agent Co-op posts that file into the driver's inbox on the next check or round, then moves the file to `outbox/claude_desktop/sent/`.
 
+Added in 0.2.7. Name the answer `<message id>.<UTC timestamp>.md`. A later answer uses a new timestamp, so it does not replace the first file. Each different answer is posted. An exact copy is not posted again. `sent/` keeps a receipt next to the file: the posted message name, the recipient, and the UTC time.
+
+To ask the driver for attention, write `nudge.<UTC timestamp>.md`. The file text is the message, at most 500 characters. One open nudge at a time, and at most one every 30 minutes. The driver sees a line that the helper asks for attention, and replies with a short status before continuing.
+
 ## NEED CONTEXT:
 
 If Claude does not have enough project background, the first line of the answer file is exactly:

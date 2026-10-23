@@ -10,9 +10,13 @@ A helper replies to the driver. It does not message other helpers. If another he
 
 A helper that wants a change writes a patch or a draft in its own `files/` folder and attaches that path. The driver reviews it before applying anything.
 
-## The one exception
+## When a helper may speak first
 
-If a project has no context document yet, a helper may ask the driver once. The message type is `context_request`. It does not ask again while that request is still open. That is the only time a helper starts a conversation. See [Context and progress](Context-and-progress).
+A helper may start a conversation in two cases.
+
+If a project has no context document yet, a helper may ask the driver once. The message type is `context_request`. It does not ask again while that request is still open. See [Context and progress](Context-and-progress).
+
+Added in 0.2.7. A helper may also send one short nudge when a correction or a time-sensitive note has had no reply, or the driver is waiting on you and the helper has something new. It is not for chat. One open nudge at a time, and at most one every 30 minutes.
 
 ## Judged when the message is written
 

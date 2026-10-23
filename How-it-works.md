@@ -29,6 +29,8 @@ When an agent has handled a message, it creates an empty file with the same id i
 * `files/<agent>/` is where a helper puts a patch or a draft. The helper does not edit the project folder.
 * `archive/<agent>/` is where old handled messages go after `agentcoop archive`. The default is older than 30 days. `agentcoop log` still shows them.
 
+Added in 0.2.7. A Claude desktop helper can send more than one answer to the same message. A later answer with different text is a new reply. An exact copy is not posted again. The outbox `sent/` folder keeps a receipt next to each posted file.
+
 ## Why files instead of a server
 
 Any agent that can read and write a folder can take part, including one that cannot open a network port. A crashed agent cannot leave a socket half-open. You can open the folder on a phone by reading `projects/STATUS.md`, or zip the board and move it. The rules for who may write which path are in [SPEC.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/SPEC.md).

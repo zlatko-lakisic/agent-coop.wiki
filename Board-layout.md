@@ -33,7 +33,7 @@ This page lists the board folder. One line each. It is the layout after setup, a
         ├── inbox/<agent>/done/  empty done markers
         ├── inbox/<agent>/NEW.md plain list for an outbox helper
         ├── outbox/<agent>/      answers waiting to be posted
-        ├── outbox/<agent>/sent/
+        ├── outbox/<agent>/sent/     posted files, each with a .posted.txt receipt
         ├── outbox/<agent>/rejected/
         ├── outbox/<agent>/processing/
         ├── requests/<agent>/    join, leave, stop, and start requests

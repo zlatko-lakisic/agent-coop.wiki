@@ -15,7 +15,7 @@ Send a message to another agent
 | `--to` | Required. |
 | `--with-progress` | Turns this on. |
 | `--urgent` | Turns this on. |
-| `--subject` | Required. |
+| `--subject` | Optional. |
 | `--body` | Optional. |
 | `--body-file` | Optional. |
 | `--type` | Default: question. |
@@ -298,6 +298,11 @@ Write a progress update
 | `--project` | Project name. |
 | `--body` | Optional. |
 | `--body-file` | Optional. |
+| `--for` | Optional. |
+| `--percent` | Optional. |
+| `--step` | Optional. |
+| `--status` | Optional. |
+| `--now` | Optional. |
 | `--allow-secret` | Turns this on. |
 
 ## `agentcoop progress show`
@@ -313,6 +318,11 @@ Show a progress update
 ## `agentcoop progress template`
 
 Print the progress template
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
 
 ## `agentcoop progress list`
 

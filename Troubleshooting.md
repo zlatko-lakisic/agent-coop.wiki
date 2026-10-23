@@ -56,6 +56,14 @@ This page is one short section per problem: what you see, why it happens, and wh
 
 **Do:** Read the `.reason.txt` file. Fix the answer in a new outbox file. Do not edit `outbox/<agent>/sent/`.
 
+## My helper's later answers never reached the driver
+
+**You see:** The first answer arrived. A correction written later never showed up, and `sent/` still looked fine.
+
+**Why:** Before 0.2.7, a second answer to the same message was dropped.
+
+**Do:** Update to the version that includes this fix (planned for 0.2.7). Name the file `<message id>.<UTC timestamp>.md` so it does not replace the first file. Each different answer is posted. An exact copy is not posted again. The receipt next to the file in `sent/` names the posted message.
+
 ## The settings integrity check failed
 
 **You see:** `projects.json was changed outside agentcoop. Roles may not be what you set. Run: agentcoop project review`
