@@ -37,7 +37,8 @@ This page lists the keys in the three settings files. Do not edit them by hand. 
 | `body_limit_bytes` | `16384` | Max message body. |
 | `context_limit_bytes` | `65536` | Max context document. |
 | `progress_limit_bytes` | `16384` | Max progress document. |
-| `progress_every_minutes` | `15` | How often a driver is reminded to update progress. |
+| `progress_every_minutes` | `10` | How often a long task posts progress, and how often a driver is reminded. New boards use 10. A saved config keeps its old value. |
+| `progress_long_task_minutes` | `5` | A task longer than this posts progress. Added with helper progress. |
 | `max_runs_per_day` | `48` | Cap on background starts per agent. |
 | `run_timeout_minutes` | `15` | Cap on one background run. |
 | `auto_branch` | `agentcoop/auto` | Branch used by a scheduled driver. |

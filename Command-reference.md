@@ -290,7 +290,7 @@ Read and write driver progress
 
 ## `agentcoop progress write`
 
-Write a progress update
+Write a progress update. A helper adds `--for` with the open request id.
 
 | Flag | Meaning |
 | --- | --- |
@@ -299,6 +299,11 @@ Write a progress update
 | `--body` | Optional. |
 | `--body-file` | Optional. |
 | `--allow-secret` | Turns this on. |
+| `--for` | Message id. A helper uses this for an open request from the driver. |
+| `--percent` | Optional. A whole number from 0 to 100, only when it was counted. |
+| `--step` | Optional. Looks like `3 of 7`. |
+| `--status` | Optional. `working`, `blocked`, `waiting`, or `done`. |
+| `--now` | Optional. One sentence. |
 
 ## `agentcoop progress show`
 

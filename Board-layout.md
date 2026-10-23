@@ -44,7 +44,8 @@ This page lists the board folder. One line each. It is the layout after setup, a
         ├── archive/<agent>/msgs/
         ├── archive/<agent>/done/
         ├── context/             one file per context version
-        └── progress/            one file per progress version
+        ├── progress/            one file per driver progress version
+        └── progress/helpers/<agent>/   helper progress for one open request
 ```
 
 On Windows the board is `%USERPROFILE%\.agent_board\`. The rules for who may write each path are in [SPEC.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/SPEC.md), section 3.

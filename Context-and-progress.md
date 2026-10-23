@@ -12,7 +12,11 @@ Say:
 
 > Show me the progress
 
-The driver writes them. A helper only reads them.
+The driver writes them. A helper reads them.
+
+On a long task, a helper also writes its own progress for the open request it is answering. That file lives in `progress/helpers/<agent>/`. It is not a message, so it does not wake anyone. The Claude desktop app writes `outbox/claude_desktop/<message id>.progress.md`, and the next check moves it. The answer is still `<message id>.md`.
+
+Each update starts with Status, and with Step or Percent when those come from a count. Percent is a whole number from 0 to 100. Do not estimate it. STATUS.md and `agentcoop status` show one short line per task. A quiet task says how long it has been since the last update. A task marked done drops off after one day.
 
 ## When helpers read them
 

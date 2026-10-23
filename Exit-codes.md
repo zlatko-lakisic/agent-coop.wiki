@@ -21,7 +21,7 @@ Exit codes: 1 error, 2 usage, 3 not set up, 4 no project, 5 roles paused, 6 sett
 `agentcoop wait --for <id>` polls every 5 seconds.
 
 * 0: a reply arrived. It prints the id and the subject.
-* 3: the timeout passed. The default is 10 minutes. It prints `No reply to <id> after <minutes> minutes...` and tells the driver to keep working or to post a progress update.
+* 3: the timeout passed. The default is 10 minutes. Fresh helper progress moves that deadline forward, up to 60 minutes. At the limit it says how long the helper has been working. With no progress it prints `No reply to <id> after <minutes> minutes...`.
 
 ## watch
 

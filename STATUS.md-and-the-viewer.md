@@ -9,7 +9,8 @@ It shows:
 * When it was updated
 * Whether the schedule is on, and how many minutes apart
 * When the last round ran
-* For each project: folder, driver, helpers, the first progress line, whether checking is on, and one line per agent about watching
+* For each project: folder, driver, helpers, the first progress line, one short line for the driver task and each helper task, whether checking is on, and one line per agent about watching
+* A task with no recent update says how long it has been quiet. A task marked done drops off after one day. The viewer draws a simple bar when a percent was counted.
 * Added in 0.2.5: the installed version, and a line when a newer published version was seen
 * Added in 0.2.5: a line when the Claude desktop skill changed and needs to be saved again
 
