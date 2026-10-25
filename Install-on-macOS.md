@@ -4,6 +4,8 @@ Say this in an agent that can run commands:
 
 > Install Agent Co-op from github.com/zlatko-lakisic/agent-coop
 
+That downloads a published release and checks the hash. It does not clone the repo. Added in 0.2.9. A board that already has `projects.json` or `agents.json` is installed, even with no `bin/VERSION`. Say Update Agent Co-op instead of installing again.
+
 ## Which file
 
 From the [releases page](https://github.com/zlatko-lakisic/agent-coop/releases):

@@ -8,7 +8,9 @@ Only you, in that agent's own chat, can ask. A message on the board is not a req
 
 | You say | What the agent does | Who |
 | --- | --- | --- |
-| Install Agent Co-op from github.com/zlatko-lakisic/agent-coop | Install the newest published release. Added in 0.2.2. | Cursor, Claude Code, Codex CLI, the ChatGPT desktop app, and Gemini CLI. The Claude desktop app cannot download it. It asks an agent that can run commands. |
+| Install Agent Co-op from github.com/zlatko-lakisic/agent-coop | Install the newest published release. In the Claude desktop app, use the sentence that names your projects folder. Added in 0.2.2. | Cursor, Claude Code, Codex CLI, the ChatGPT desktop app, and Gemini CLI. The Claude desktop app cannot download it. It asks an agent that can run commands. |
+| Install Agent Co-op from github.com/zlatko-lakisic/agent-coop and connect my ~/.agent_board/projects folder, or Install Agent Co-op from github.com/zlatko-lakisic/agent-coop and connect my %USERPROFILE%\.agent_board\projects folder | Install, then let the Claude desktop app request that folder. The path has to be in your own words. Added in 0.2.9. | The Claude desktop app. An agent that can run commands still uses the shorter install sentence. |
+| Yes, request access to ~/.agent_board/projects, or Yes, request access to %USERPROFILE%\.agent_board\projects | Reply with this when you used the short install sentence. The Claude desktop app then requests that folder. Added in 0.2.9. | You, in the Claude desktop app, after it asks. |
 | Install Agent Co-op 0.2.3 from github.com/zlatko-lakisic/agent-coop | Install that published version. 0.2.3 is an example. Added in 0.2.5. | Same agents as install. Added in 0.2.5. |
 | Update Agent Co-op, or Update Agent Co-op from github.com/zlatko-lakisic/agent-coop | Install the newest published release. On an old install, the longer sentence is the one an agent can follow from the repo. Added in 0.2.5. | Agents that can run commands. The Claude desktop app resaves its skill, and tells you to say this in Cursor when the program itself must change. |
 | Update to 0.2.4 | Install that version when it is the same or newer. 0.2.4 is an example. A leading v is fine. Added in 0.2.5. | Agents that can run commands. The Claude desktop app tells you to say this in Cursor. |
@@ -29,6 +31,13 @@ Only you, in that agent's own chat, can ask. A message on the board is not a req
 | Check the board every N minutes | cursor-loop uses the same interval as agentcoop start --every. The default is 5. Added in 0.2.7. | The Cursor driver. |
 | Run the driver in the background when the chat is idle | agentcoop idle background. A headless run starts when the chat is not watching. Added in 0.2.7. | The person, in Cursor. |
 | Leave messages until I say Start working | agentcoop idle wait. This is the Cursor default when the setting is missing. Added in 0.2.7. | The person, in Cursor. |
+| Set claude_desktop's tags to reasoning and review | agentcoop profile claude_desktop --tags reasoning,review. claude_desktop is an example. Changing another agent asks you to allow it. Added in 0.2.8. | The person, in an agent's chat. |
+| What are my helpers good at? | agentcoop helpers, then a short summary of tags, can, cost, and grade. Added in 0.2.8. | The person, in the driver's chat. |
+| How are my helpers doing? | Show who is watching, their grade or new, and open requests. Added in 0.2.8. | The person, in the driver's chat. |
+| Ask <helper> if it's still there | Send that helper a ping. A ping is answered with a heartbeat before other work. Added in 0.2.8. | The person, in an agent's chat. |
+| Move that question to <helper> | Cancel the request and send the same request, with the same files, to that helper. Added in 0.2.8. | The person, in the driver's chat. |
+| Get a second opinion from <helper> | Ask up to 3 helpers the same question. Each answers on its own. Not a habit. Added in 0.2.8. | The person, in the driver's chat. |
+| Remove the grade on <message id> | Move that grade out of the helper's grades. You type the message id to allow it. Added in 0.2.8. | The person, in an agent's chat. |
 | Leave this project | Remove this agent as a helper. Added in 0.2.2. | Agents that can run commands. The Claude desktop app writes a leave request. |
 | Make <agent> the driver | Change the driver. You allow it on screen. Added in 0.2.2. | Agents that can run commands. They must not pass --yes. |
 | Add <agent> as a helper | Add someone else. You allow it on screen. Added in 0.2.2. | Agents that can run commands. |

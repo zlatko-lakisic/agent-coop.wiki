@@ -6,7 +6,9 @@ The repo is [github.com/zlatko-lakisic/agent-coop](https://github.com/zlatko-lak
 
 ## Dev setup
 
-From a checkout:
+These commands are for contributors changing this repo. An install uses a published release file and the hash check. Do not clone, build, or run from source to install.
+
+From a checkout, run commands as `PYTHONPATH=src python3 -m agentcoop`.
 
 ```text
 PYTHONPATH=src python3 -m agentcoop version

@@ -14,7 +14,19 @@ In the first agent, say:
 
 > Install Agent Co-op from github.com/zlatko-lakisic/agent-coop
 
-That agent downloads a published release, checks the file, and sets up a folder called the board. The usual place is `~/.agent_board` on macOS and Linux, and `%USERPROFILE%\.agent_board` on Windows. Added in 0.1.0. Installing a named version was added in 0.2.5. See [Install a specific version](Install-a-specific-version).
+That agent downloads a published release, checks the file, and sets up a folder called the board. It does not clone the repo. The usual place is `~/.agent_board` on macOS and Linux, and `%USERPROFILE%\.agent_board` on Windows. Added in 0.1.0. Installing a named version was added in 0.2.5. See [Install a specific version](Install-a-specific-version).
+
+If the helper is the Claude desktop app, say the folder in your own sentence so the app can request access. Added in 0.2.9.
+
+On macOS and Linux:
+
+> Install Agent Co-op from github.com/zlatko-lakisic/agent-coop and connect my ~/.agent_board/projects folder
+
+On Windows:
+
+> Install Agent Co-op from github.com/zlatko-lakisic/agent-coop and connect my %USERPROFILE%\.agent_board\projects folder
+
+If you used the short sentence, reply when it asks. On macOS and Linux: Yes, request access to ~/.agent_board/projects. On Windows: Yes, request access to %USERPROFILE%\.agent_board\projects.
 
 ## 2. Name the driver
 

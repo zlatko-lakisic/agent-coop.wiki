@@ -4,7 +4,9 @@ Say this in an agent that can run commands, such as Cursor:
 
 > Install Agent Co-op from github.com/zlatko-lakisic/agent-coop
 
-The agent follows [docs/agent-setup.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/docs/agent-setup.md). You can also download the zip yourself.
+The agent follows [docs/agent-setup.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/docs/agent-setup.md). You can also download the zip yourself. That is a published release. Check the hash. It does not clone the repo. Added in 0.2.9. A board that already has `projects.json` or `agents.json` is installed, even with no `bin/VERSION`. Say Update Agent Co-op instead of installing again.
+
+In the Claude desktop app, name the folder: Install Agent Co-op from github.com/zlatko-lakisic/agent-coop and connect my %USERPROFILE%\.agent_board\projects folder. If you used the short sentence, reply: Yes, request access to %USERPROFILE%\.agent_board\projects.
 
 ## The zip has two programs
 

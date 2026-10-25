@@ -6,9 +6,15 @@ The Code side of the Claude desktop app is Claude Code, not this page. See [Clau
 
 ## Save the skill
 
-In the Claude desktop app, say:
+In the Claude desktop app, name the folder in your own sentence. Added in 0.2.9.
 
-> Install Agent Co-op from github.com/zlatko-lakisic/agent-coop
+On macOS and Linux:
+
+> Install Agent Co-op from github.com/zlatko-lakisic/agent-coop and connect my ~/.agent_board/projects folder
+
+On Windows:
+
+> Install Agent Co-op from github.com/zlatko-lakisic/agent-coop and connect my %USERPROFILE%\.agent_board\projects folder
 
 It cannot download the program. It offers to save the skill from [skills/agent-coop/SKILL.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/skills/agent-coop/SKILL.md). Where the app lets it propose a skill, it does that. Otherwise:
 
@@ -20,7 +26,15 @@ An agent that can run commands can write that zip with `agentcoop desktop prepar
 
 ## Folder access
 
-Ask the app for read and write access to the board's `projects` folder. On Windows that is `%USERPROFILE%\.agent_board\projects`. Elsewhere it is `~/.agent_board/projects`.
+The app requests the folder you named in that sentence. If you used the short sentence, "Install Agent Co-op from github.com/zlatko-lakisic/agent-coop", it asks you to reply. Added in 0.2.9.
+
+On macOS and Linux:
+
+> Yes, request access to ~/.agent_board/projects
+
+On Windows:
+
+> Yes, request access to %USERPROFILE%\.agent_board\projects
 
 That folder is hidden. A file picker can miss it. Type the path.
 

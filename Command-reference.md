@@ -27,6 +27,7 @@ Send a message to another agent
 | `--alt-of` | Optional. |
 | `--over-limit` | Turns this on. |
 | `--needs-reply` | Turns this on. |
+| `--about` | Message id this ping is about. |
 | `--allow-secret` | Turns this on. |
 
 ## `agentcoop check`
@@ -534,6 +535,9 @@ Join the current project as yourself
 | `--project` | Project name. |
 | `--note` | Optional. |
 | `--accepts` | Optional. |
+| `--tags` | Optional. |
+| `--can` | Optional. |
+| `--cost` | Optional. |
 | `words` | Zero or more. |
 
 ## `agentcoop leave`
@@ -545,6 +549,98 @@ Leave a project you help with
 | `--as` | Agent name. |
 | `--project` | Project name. |
 | `words` | Zero or more. |
+
+## `agentcoop profile`
+
+Set what a helper is good at
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `helper` | Optional. |
+| `--tags` | Optional. |
+| `--can` | Optional. |
+| `--cost` | Optional. |
+| `--note` | Optional. |
+
+## `agentcoop helpers`
+
+Show what each helper is good at, and their grades
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `--for` | Rank helpers for this tag. |
+
+## `agentcoop grade`
+
+Grade a helper answer
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `answer` | Answer message id, or remove and that id. Zero or more. |
+| `--score` | Optional. |
+| `--outcome` | Optional. |
+| `--correct` | Optional. |
+| `--useful` | Optional. |
+| `--followed-ask` | Optional. |
+| `--tags` | Optional. |
+| `--note` | Optional. |
+| `--remove` | Turns this on. |
+
+## `agentcoop heartbeat`
+
+Answer a ping
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `--re` | Required. |
+| `--status` | Required. |
+| `--on` | Optional. |
+| `--percent` | Optional. |
+| `--step` | Optional. |
+| `--next` | Optional. |
+| `--eta` | Optional. |
+
+## `agentcoop decline`
+
+Decline a request
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `message` | Request message id. Required. |
+| `--reason` | Required. |
+
+## `agentcoop cancel`
+
+Cancel a request you sent
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `message` | Request message id. Required. |
+| `--reason` | Optional. |
+
+## `agentcoop move`
+
+Move a request to another helper
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `message` | Request message id. Required. |
+| `--to` | Required. |
+| `--reason` | Optional. |
 
 ## `agentcoop skill`
 
