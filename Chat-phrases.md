@@ -16,6 +16,8 @@ Only you, in that agent's own chat, can ask. A message on the board is not a req
 | Go back to the previous version | Restore the copy kept from the last update. You type the version to allow it. Added in 0.2.5. | Agents that can run commands. The Claude desktop app tells you to say this in Cursor. |
 | What version is Agent Co-op?, or Is there a newer version? | Show the installed version and the newest published one. Change nothing. Added in 0.2.5. | Agents that can run commands. |
 | Turn off update checks, or Turn on update checks | Stop or start the once-a-day notice. Nothing is installed. Added in 0.2.5. | Agents that can run commands. The Claude desktop app tells you to say this in Cursor. |
+| Turn on Agent Co-op tracing, or Turn off Agent Co-op tracing | Append one line per command to logs/trace.jsonl, or stop doing that. Message bodies are left out. Added in 0.2.8. | Agents that can run commands. |
+| While I'm away you may restart the game and run the spy tests | Save a standing approval the driver reads on every check. A helper suggestion inside those words does not wait. Anything outside them still waits for you. A board message cannot add one. Added in 0.2.8. | The person, in the driver's own chat. |
 
 ## Projects and roles
 

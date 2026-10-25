@@ -389,6 +389,25 @@ Choose what happens when Cursor is not watching
 | --- | --- |
 | `idle_mode` | Required. One of: wait, background. |
 
+## `agentcoop trace`
+
+Turn command tracing on or off
+
+| Flag | Meaning |
+| --- | --- |
+| `trace_action` | Required. One of: on, off. |
+
+## `agentcoop allow`
+
+Record what the driver may do while you are away
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `allow_action` | One of: add, show, clear. Default: add. Optional. |
+| `--text` | Optional. |
+
 ## `agentcoop start`
 
 Turn on background checks

@@ -16,6 +16,7 @@ This page lists the board folder. One line each. It is the layout after setup, a
 │   └── shims/git                git shim for scheduled driver runs
 ├── exports/agent-coop.zip       Claude desktop skill zip
 ├── logs/schedule/round.log      background round notes
+├── logs/trace.jsonl             one line per command when tracing is on (added in 0.2.8)
 ├── .state/
 │   ├── projects.sha256          integrity hash of projects.json
 │   ├── projects.good.json       last accepted projects.json
@@ -45,7 +46,8 @@ This page lists the board folder. One line each. It is the layout after setup, a
         ├── archive/<agent>/msgs/
         ├── archive/<agent>/done/
         ├── context/             one file per context version
-        └── progress/            one file per progress version
+        ├── progress/            one file per progress version
+        └── approvals.json       standing approvals from the person (added in 0.2.8)
 ```
 
 On Windows the board is `%USERPROFILE%\.agent_board\`. The rules for who may write each path are in [SPEC.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/SPEC.md), section 3.

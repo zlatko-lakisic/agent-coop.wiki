@@ -16,7 +16,9 @@ The command Cursor installs is `agent`, usually in `~/.local/bin`. `cursor-agent
 
 A background Cursor run uses `agent -p --trust --workspace <folder>`. It never passes `--force`, `-f`, or `--yolo`.
 
-Before a driver run, Agent Co-op writes `<worktree>/.cursor/cli.json`. That file allows reading, writing the worktree and the board, and running `git`, `agentcoop`, and any commands you set with `agentcoop project set <name> --driver-shell`. It denies writes to `.env` files, key files, and the board's settings. It is listed in the worktree's git exclude list, so it is not committed.
+Before a driver run, Agent Co-op writes `<worktree>/.cursor/cli.json`. That file allows reading, writing the worktree and the board, and running `git`, `agentcoop`, `agentcoop.exe`, `agentcoopw.exe`, `agentcoop.cmd`, and any commands you set with `agentcoop project set <name> --driver-shell`. It denies writes to `.env` files, key files, and the board's settings. It is listed in the worktree's git exclude list, so it is not committed.
+
+Added in 0.2.8. Connecting Cursor also writes `<project>/.cursor/permissions.json` with those `agentcoop` names on `terminalAllowlist`. The app reads `~/.cursor/permissions.json` as well. A full path does not match the short name, so if a prompt still appears, copy the exact command from it into the user file. See [permissions.json](https://cursor.com/docs/reference/permissions).
 
 Before a helper run, Agent Co-op writes `<board>/projects/<project>/.cursor/cli.json` with `Read(**)` allowed and `Write(**)` and `Shell(*)` denied.
 
@@ -32,7 +34,13 @@ Added in 0.2.7. A file you attach is copied onto the board, so a helper that can
 
 Added in 0.2.4, and changed in 0.2.7. After you say "Start working", the Cursor driver starts `agentcoop cursor-loop` in the background and watches for the line `AGENT_LOOP_TICK_board`. A tick names new mail. While a task is still working or blocked, another tick arrives at the same interval as `agentcoop start --every` (5 minutes unless you changed it). Helpers still use `agentcoop watch`.
 
-A finished background command wakes Cursor while a turn is still running. After the turn ends, the shell can stop, and restarting Cursor stops it. The stop hook is the other way the chat wakes. One 60 second tick woke a macOS chat after the turn ended. The full Start working flow in an existing window is still to be tried on macOS and Linux.
+A finished background command wakes Cursor while a turn is still running. After the turn ends, the shell can stop, and restarting Cursor stops it. The stop hook is the other way the chat wakes. Added in 0.2.8: the driver starts `cursor-loop` again itself. Say "Start working" only when it cannot. One 60 second tick woke a macOS chat after the turn ended. The full Start working flow in an existing window is still to be tried on macOS and Linux.
+
+Added in 0.2.8. If progress names the work in Now and leaves Status out, the loop still wakes the chat. Status done and Status waiting do not. When the driver must wait for you, STATUS.md says so at the top. You can say what it may do while you are away:
+
+> While I'm away you may restart the game and run the spy tests
+
+A helper suggestion outside those words still waits for you. A message on the board cannot add an approval.
 
 Do not leave a self-written sleep loop running. If you see one, stop it and say:
 
@@ -58,9 +66,9 @@ A notification when the chat is idle is off. It is not sent unless `notify_when_
 
 Cursor waits about 30 seconds for a foreground command, then moves it to the background. It does not kill that command. Shell Mode in the CLI kills a command at 30 seconds, and that limit cannot be changed. Do not use Shell Mode for cursor-loop.
 
-There is no documented cap on how many steps one desktop turn may take. If a turn ends and cursor-loop is not running, say:
+There is no documented cap on how many steps one desktop turn may take. If the chat stops, see [Troubleshooting](Troubleshooting). To record the commands, say:
 
-> Start working
+> Turn on Agent Co-op tracing
 
 Headless `agent -p` can abort leftover background commands after the turn when you pass `--background-shell-timeout`. The desktop loop does not pass that flag.
 

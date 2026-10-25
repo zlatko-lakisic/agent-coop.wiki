@@ -34,6 +34,6 @@ Added in 0.2.7. A Claude desktop helper can send more than one answer to the sam
 
 ## Why files instead of a server
 
-Any agent that can read and write a folder can take part, including one that cannot open a network port. A crashed agent cannot leave a socket half-open. You can open the folder on a phone by reading `projects/STATUS.md`, or zip the board and move it. The rules for who may write which path are in [SPEC.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/SPEC.md).
+Any agent that can read and write a folder can take part, including one that cannot open a network port. A crashed agent cannot leave a socket half-open. You can open the folder on a phone by reading `projects/STATUS.md`, or zip the board and move it. Added in 0.2.8: when the driver is waiting on you, that file says so at the top. A standing approval the person gave in the driver's chat is `projects/<name>/approvals.json`. Command traces, when you turn them on, are `logs/trace.jsonl`. The rules for who may write which path are in [SPEC.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/SPEC.md).
 
 The full tree is on [Board layout](Board-layout).

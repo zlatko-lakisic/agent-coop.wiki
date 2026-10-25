@@ -96,6 +96,16 @@ This page is one short section per problem: what you see, why it happens, and wh
 
 **Do:** Grant read and write access to the board's `projects` folder. It is hidden, so type the path. Then say "check the co-op" in the chat. See [Claude desktop app](Claude-desktop-app).
 
+## Cursor stops working in the co-op
+
+Added in 0.2.8.
+
+**You see:** Cursor ends a turn and does not pick up again until you type.
+
+**Why:** A wake-up line only reaches a chat that is still running. After the turn ends, the background shell can die. A helper message that suggests a restart or another high-impact action also makes the driver wait for you. A command approval can sit until someone clicks it.
+
+**Do:** Say "Start working" once, so `cursor-loop` is running. If a command prompt names `agentcoop`, add that exact command to `%USERPROFILE%\.cursor\permissions.json` under `terminalAllowlist` (on macOS and Linux, `~/.cursor/permissions.json`), next to `agentcoop` and `agentcoop.exe`. If you will be away, say "While I'm away you may restart the game and run the spy tests", using the words you mean. Say "Turn on Agent Co-op tracing" before a long run. If it stops, the file is `logs/trace.jsonl` on the board. See [Cursor](Cursor).
+
 ## Messages are not picked up
 
 **You see:** Mail sits unread.
