@@ -379,8 +379,16 @@ Answer a Cursor hook
 
 | Flag | Meaning |
 | --- | --- |
-| `hook_name` | cursor-stop. Required. |
+| `hook_name` | cursor-stop or cursor-prompt. Required. |
 | `--as` | Agent name. |
+
+## `agentcoop wake-wait`
+
+Show or set how long an idle Cursor chat waits
+
+| Flag | Meaning |
+| --- | --- |
+| `minutes` | Optional. |
 
 ## `agentcoop idle`
 

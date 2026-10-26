@@ -24,7 +24,7 @@ Before a helper run, Agent Co-op writes `<board>/projects/<project>/.cursor/cli.
 
 A global `~/.cursor/cli-config.json` may also hold permissions. How that file combines with the project file is not documented. Keep broad allow rules out of the global file.
 
-Added in 0.2.7. Adding Cursor to a project installs a stop hook in the project's `.cursor/hooks.json`. The command is `agentcoop hook cursor-stop --as cursor`. The timeout is 30 seconds. There is no loop limit, so mail can keep waking the chat. The hook waits until about 5 seconds are left, then returns nothing when there is no mail. `sessionStart` cannot start a command, so the rule starts the loop below instead.
+Added in 0.2.7, and changed in 0.2.9. Adding Cursor to a project installs hooks in the project's `.cursor/hooks.json`. The stop command is `agentcoop hook cursor-stop --as cursor`. A prompt hook, `agentcoop hook cursor-prompt --as cursor`, records the time of each new prompt and does not block sending. The default wait is 60 minutes. There is no loop limit. The hook waits until about 5 seconds are left. If this agent has done anything since the hook started, it sends nothing. If the chat is idle and there is no mail, the line says to keep going when you are working, and to end the turn only when you are not. Mail says to handle it, mark it done, then continue, and to end the turn only when there is nothing else. `sessionStart` cannot start a command, so the rule starts the loop below instead.
 
 The hook file contains this computer's board path, so Agent Co-op adds `.cursor/hooks.json` to `.gitignore`. Hooks you already had in that file stay. The ignore line hides the whole file from git.
 
@@ -51,6 +51,24 @@ When the chat is not watching, messages wait. STATUS.md says so, and tells you t
 > Run the driver in the background when the chat is idle
 
 > Leave messages until I say Start working
+
+Added in 0.2.9. An idle chat waits 60 minutes before the keep-awake line. A busy chat is left alone. On update, a saved 10 minute wait becomes 60 minutes unless that value is marked as yours.
+
+> Wake-up wait in Cursor: N minutes
+
+> How often does Cursor end its turn?
+
+N is a whole number from 1 to 60.
+
+From a temporary board:
+
+```text
+$ agentcoop wake-wait
+Cursor ends its turn after 60 minutes when the chat is idle. A busy chat is left alone.
+
+$ agentcoop wake-wait 15
+Cursor will wait 15 minutes before the keep-awake. A busy chat is left alone.
+```
 
 From a temporary board:
 

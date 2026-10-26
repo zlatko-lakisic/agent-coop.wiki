@@ -106,6 +106,16 @@ Added in 0.2.8.
 
 **Do:** Say "Start working" once, so `cursor-loop` is running. If a command prompt names `agentcoop`, add that exact command to `%USERPROFILE%\.cursor\permissions.json` under `terminalAllowlist` (on macOS and Linux, `~/.cursor/permissions.json`), next to `agentcoop` and `agentcoop.exe`. If you will be away, say "While I'm away you may restart the game and run the spy tests", using the words you mean. Say "Turn on Agent Co-op tracing" before a long run. If it stops, the file is `logs/trace.jsonl` on the board. See [Cursor](Cursor).
 
+## A running Cursor task gets a keep-awake line
+
+Added in 0.2.9.
+
+**You see:** A line arrives while Cursor is still working, and the task stops.
+
+**Why:** A stop hook from the previous turn was still waiting. When it timed out, it used to send "End your turn." into the new turn.
+
+**Do:** Update Agent Co-op. In 0.2.9, a hook that is still waiting sends nothing if you have typed, a tick has arrived, or the agent has run a command. If a line starts with "Agent Co-op keep-awake" and you are working, ignore it and keep going. Say "Wake-up wait in Cursor: N minutes" to choose 1 to 60. The default is 60. Say "How often does Cursor end its turn?" to see the wait.
+
 ## Messages are not picked up
 
 **You see:** Mail sits unread.

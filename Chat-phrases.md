@@ -31,6 +31,8 @@ Only you, in that agent's own chat, can ask. A message on the board is not a req
 | Check the board every N minutes | cursor-loop uses the same interval as agentcoop start --every. The default is 5. Added in 0.2.7. | The Cursor driver. |
 | Run the driver in the background when the chat is idle | agentcoop idle background. A headless run starts when the chat is not watching. Added in 0.2.7. | The person, in Cursor. |
 | Leave messages until I say Start working | agentcoop idle wait. This is the Cursor default when the setting is missing. Added in 0.2.7. | The person, in Cursor. |
+| Wake-up wait in Cursor: N minutes | agentcoop wake-wait N. N is a whole number from 1 to 60. That is how long an idle Cursor chat waits before the keep-awake line. A busy chat is left alone. The default is 60. Added in 0.2.9. | The person, in Cursor. |
+| How often does Cursor end its turn? | agentcoop wake-wait with no number. It prints the current wait and changes nothing. Added in 0.2.9. | The person, in Cursor. |
 | Set claude_desktop's tags to reasoning and review | agentcoop profile claude_desktop --tags reasoning,review. claude_desktop is an example. Changing another agent asks you to allow it. Added in 0.2.8. | The person, in an agent's chat. |
 | What are my helpers good at? | agentcoop helpers, then a short summary of tags, can, cost, and grade. Added in 0.2.8. | The person, in the driver's chat. |
 | How are my helpers doing? | Show who is watching, their grade or new, and open requests. Added in 0.2.8. | The person, in the driver's chat. |

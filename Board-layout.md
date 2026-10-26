@@ -21,6 +21,7 @@ This page lists the board folder. One line each. It is the layout after setup, a
 │   ├── projects.sha256          integrity hash of projects.json
 │   ├── projects.good.json       last accepted projects.json
 │   ├── board.lock               lock file
+│   ├── activity/<agent>.json    last time this agent was busy (added in 0.2.9)
 │   ├── last-tick                time of the last background round
 │   ├── crontab.txt              cron text, when cron is used
 │   ├── backups/                 copies made before a file is replaced

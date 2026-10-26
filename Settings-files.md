@@ -46,6 +46,8 @@ This page lists the keys in the three settings files. Do not edit them by hand. 
 | `board_format` | `1` | Board format. Added in 0.2.5. Missing means 1. |
 | `min_version` | `0.2.0` | Oldest version that can read this board. Added in 0.2.5. |
 | `update_check` | `true` | Daily new-version notice. Added in 0.2.5. `false` turns it off. |
+| `cursor_hook_timeout_seconds` | `3600` | How long an idle Cursor stop hook waits, in seconds. Added in 0.2.8. The default became 3600 in 0.2.9. Missing means 3600. The longest value is 3600. On update, a saved 600 becomes 3600 unless you set the wait. |
+| `cursor_hook_timeout_user_set` |  | `true` after you choose the wait. Added in 0.2.9. Missing means you did not set it, so a saved 600 can move to 3600 on update. |
 | `share_max_mb` | `200` | Largest file copied without asking you. Added in 0.2.7. Missing means 200. |
 | `share_keep_days` | `30` | Days to keep a shared file after its conversation is archived. Added in 0.2.7. Missing means 30. |
 | `share_hard_max_mb` | `4096` | Largest file even you can allow. Added in 0.2.7. Missing means 4096. |

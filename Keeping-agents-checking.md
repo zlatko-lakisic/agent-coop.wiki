@@ -20,7 +20,7 @@ Added in 0.2.5: if `bin/VERSION` changes while watch is running, watch exits 5 a
 
 Added in 0.2.7. The Cursor driver starts `agentcoop cursor-loop` instead of watch. The chat wakes when a line starting with `AGENT_LOOP_TICK_board` is printed, and only if Cursor is watching that output. A second loop is refused while the first heartbeat is fresh. Stop prints `Checking is stopped. cursor-loop has exited.` and the loop exits. If the installed program changes, the loop prints a tick that says to run `agentcoop cursor-loop` again, then exits.
 
-A project stop hook can wake the chat when that loop is gone. See [Cursor](Cursor).
+A project stop hook can wake the chat when that loop is gone. Added in 0.2.9: if you are already working, the old hook sends nothing. The default wait is 60 minutes. See [Cursor](Cursor).
 
 Say "Check the board every N minutes" to use the same interval as `agentcoop start --every`. The default is 5. cursor-loop reads it. You do not write a sleep loop.
 
