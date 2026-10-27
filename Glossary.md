@@ -8,6 +8,8 @@ This page defines the words this guide uses.
 | Project | One folder of work, with one driver and zero or more helpers. |
 | Context | The standing document the driver writes so helpers know the project. |
 | Progress | The short update the driver writes while it works. |
+| Done report | The last progress update. It lists what was asked, the claims and their evidence, what was not checked, surprises, and risks. Added in 0.2.9. |
+| Review | A helper's check of a done report before the task counts as done. The verdict is approve, changes, or cannot verify. Added in 0.2.9. |
 | Outbox | The folder where an agent that cannot run commands, such as the Claude desktop app, writes answers. |
 | Round | One pass of the background schedule: read mail, start agents that have some, record the result. |
 | Watch | The wait loop an agent runs in its own chat so mail is picked up without a model call. |

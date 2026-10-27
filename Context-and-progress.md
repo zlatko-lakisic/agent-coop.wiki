@@ -46,4 +46,12 @@ $ agentcoop progress list --as cursor --project demo
 
 `context show` and `progress show` print the latest. Pass a version name to print an older one.
 
+## Done means verified
+
+Added in 0.2.9. The last update uses `Status: done` or `Status: review` and includes Asked, Claims, Not verified, Surprises, and Risks. `agentcoop progress template --done` prints a blank report.
+
+When review applies, Status done waits for a helper's approval. Say "Continue the co-op work here" in a new driver chat to read the context, the latest progress, open reviews, and open requests. Finished parts stay finished.
+
+See [Done means verified](Done-means-verified).
+
 The templates and the byte limits are in [docs/context.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/docs/context.md) and [docs/progress.md](https://github.com/zlatko-lakisic/agent-coop/blob/main/docs/progress.md). Defaults are on [Settings files](Settings-files).

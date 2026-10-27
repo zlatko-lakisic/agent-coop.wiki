@@ -23,3 +23,5 @@ Read the cell. Do not assume it is nothing. A feature that older versions ignore
 0.2.5 keeps board format 1. The new settings keys are optional. Releases 0.2.0 through 0.2.4 ignore unknown keys and ignore files they do not open, including `watchers/`, `watch.json`, and `update-check.json`. Those files stay on the board after a downgrade.
 
 See [Updating](Updating).
+
+Added in 0.2.9. A review message is a type older programs do not know, so they treat it as out of protocol and review before done stops. They ignore the review setting and the review files. Read the 0.2.9 row for the full cell.

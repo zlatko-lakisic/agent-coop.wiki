@@ -10,7 +10,13 @@ This page is for using Cursor with Agent Co-op. Cursor can drive or help.
 
 > Join this project and start working
 
+> Review my work before it counts as done
+
+> Continue the co-op work here
+
 The command Cursor installs is `agent`, usually in `~/.local/bin`. `cursor-agent` is the older name. Sign in with `agent login`.
+
+Added in 0.2.9. "Continue the co-op work here" reads the context, the latest progress, open reviews, and open requests. Finished parts stay finished. See [Done means verified](Done-means-verified).
 
 ## Workspace trust and permissions
 

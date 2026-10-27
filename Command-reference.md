@@ -330,6 +330,7 @@ Print the progress template
 | --- | --- |
 | `--as` | Agent name. |
 | `--project` | Project name. |
+| `--done` | Print the done report template. |
 
 ## `agentcoop progress list`
 
@@ -340,6 +341,61 @@ List progress versions
 | `--as` | Agent name. |
 | `--project` | Project name. |
 | `--limit` | Optional. |
+
+## `agentcoop review`
+
+Ask a helper to check finished work
+
+## `agentcoop review mode`
+
+Set when review is required
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `review_mode` | Required. One of: off, changes, always. |
+
+## `agentcoop review request`
+
+Ask a helper to review a done report
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `--to` | Required. |
+| `--task` | Required. |
+
+## `agentcoop review reply`
+
+Send a review verdict
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+| `--re` | Required. |
+| `--verdict` | Required. |
+| `--body` | Optional. |
+
+## `agentcoop review override`
+
+Mark the task done without approval
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+
+## `agentcoop resume`
+
+Show where a new chat should pick up
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
 
 ## `agentcoop wait`
 

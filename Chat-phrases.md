@@ -58,6 +58,16 @@ Only you, in that agent's own chat, can ask. A message on the board is not a req
 | Who is in this project?, or What's the status? | Summarize the schedule, the mail, and who is watching. Added in 0.2.2. | Agents that can run commands. The Claude desktop app reads STATUS.md. |
 | Show me the context, or Show me the progress | Print the latest context or progress document. Added in 0.2.2. | Agents that can run commands. |
 
+## Done means verified
+
+| You say | What the agent does | Who |
+| --- | --- | --- |
+| Review my work before it counts as done | Set review to changes. A task that edits project files waits for a helper's approval. Added in 0.2.9. | The driver, in its own chat. |
+| Turn off review | Set review to off. Status done no longer waits for a reviewer. Added in 0.2.9. | The driver, in its own chat. |
+| Review everything | Set review to always. Every finished task waits for a helper's approval. Added in 0.2.9. | The driver, in its own chat. |
+| Mark it done anyway | Record the person's override and allow Status done. A board message cannot do this. Added in 0.2.9. | The person, in the driver's chat. |
+| Continue the co-op work here | Read the context, the latest progress, open reviews, and open requests, and pick up there. Finished parts stay finished. Added in 0.2.9. | The driver, in a new chat. |
+
 ## Remove it
 
 | You say | What the agent does | Who |

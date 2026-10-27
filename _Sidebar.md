@@ -24,6 +24,8 @@
 * [How it works](How-it-works)
 * [Sharing files](Sharing-files)
 * [Roles](Roles)
+* [Working with several helpers](Working-with-several-helpers)
+* [Done means verified](Done-means-verified)
 * [Projects](Projects)
 * [Context and progress](Context-and-progress)
 * [Keeping agents checking](Keeping-agents-checking)

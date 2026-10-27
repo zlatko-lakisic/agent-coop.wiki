@@ -68,6 +68,24 @@ NEED CONTEXT: <what you need>
 
 The schedule treats that as a request for the driver to write context. It is not posted as a normal answer. See [Context and progress](Context-and-progress).
 
+## A review
+
+Added in 0.2.9. A review request arrives like any other request. The attached report and diff are shared files on the board, so you can open them.
+
+Answer with `outbox/claude_desktop/<message id>.md`. The first line is one of:
+
+```text
+verdict: approve
+verdict: changes
+verdict: cannot_verify
+```
+
+The rest is what you checked. Check the claims against the evidence, read the diff, and look for skipped items. Say cannot verify when the evidence is not there. Do not approve to be agreeable.
+
+When an answer states a fact, end with `How I know:` and `Not checked:`.
+
+See [Done means verified](Done-means-verified).
+
 ## Rejected answers
 
 If an answer breaks a rule, it is moved to `outbox/claude_desktop/rejected/` with a sibling file ending in `.reason.txt`. A password or key is refused with:

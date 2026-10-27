@@ -9,7 +9,8 @@ A missing `v` is treated as 1. Unknown fields are ignored.
 | `ts` | UTC time, second precision, ending in `Z`. |
 | `project` | Project name. |
 | `sender`, `recipient` | Agent names. |
-| `type` | `question`, `answer`, `task`, `status`, `ack`, `patch`, `context_request`, or `nudge`. Unknown types are tolerated. Added in 0.2.7, a nudge is a short request for the driver's attention. |
+| `type` | `question`, `answer`, `task`, `status`, `ack`, `patch`, `context_request`, `nudge`, `ping`, `heartbeat`, `decline`, `cancel`, or `review`. Unknown types are tolerated. Older readers mark `ping`, `heartbeat`, `decline`, `cancel`, and `review` out of protocol. Added in 0.2.9, a review is a request to check a done report, or the helper's verdict on that request. |
+| `verdict` | Optional on a review. `approve`, `changes`, or `cannot_verify`. A review request leaves it out. Older readers ignore this field. Added in 0.2.9. |
 | `re` | Id of the message being answered, or `null`. |
 | `subject` | At most 120 characters. |
 | `body` | At most 16 KB of UTF-8 unless `body_limit_bytes` is higher. Longer text belongs in `files/<sender>/`. |

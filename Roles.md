@@ -10,6 +10,14 @@ A helper replies to the driver. It does not message other helpers. If another he
 
 A helper that wants a change writes a patch or a draft in its own `files/` folder and attaches that path. The driver reviews it before applying anything.
 
+## Review before done
+
+Added in 0.2.9. When review is on, the driver posts a done report and a helper checks it before the task counts as done. Tag that helper `review`. The driver still writes the files. The helper does not approve just to be agreeable.
+
+Say "Mark it done anyway" only in the driver's chat. A board message cannot skip the review.
+
+See [Done means verified](Done-means-verified) and [Working with several helpers](Working-with-several-helpers).
+
 ## When a helper may speak first
 
 A helper may start a conversation in two cases.
