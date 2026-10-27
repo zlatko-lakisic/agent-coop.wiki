@@ -48,7 +48,7 @@ This page lists the board folder. One line each. It is the layout after setup, a
         ├── archive/<agent>/done/
         ├── context/             one file per context version
         ├── progress/            one file per progress version
-        ├── reviews/             one file per review verdict, plus open.json and override.json (added in 0.2.9)
+        ├── reviews/             one file per review verdict, plus open.json, override.json, and baseline.json (added in 0.2.9)
         └── approvals.json       standing approvals from the person (added in 0.2.8)
 ```
 

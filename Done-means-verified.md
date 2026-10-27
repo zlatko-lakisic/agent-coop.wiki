@@ -32,6 +32,8 @@ $ agentcoop progress template --done --as cursor --project demo
 Status: done
 Now:
 
+Task: <the reviewed progress file, on Status: done>
+
 ## Asked
 - done: <copy one requested item>
 - partly: <copy one requested item>. Missing: <what is left>
@@ -61,7 +63,7 @@ The project setting is `off`, `changes`, or `always`.
 
 When a helper's profile has the tag `review`, and you have not chosen a setting, the mode is `changes`. Otherwise it is `off`. A helper note that says "reviews" does not turn this on. The tag does.
 
-`changes` applies when the project folder is a git repository and `git status` shows a change, including an untracked file. A folder that is not a git repository does not wait for review in this mode.
+The first progress update of a task records a baseline. In a git repository that is the current commit and the untracked files. In any other folder it is each file's path, size, and modified time. `changes` applies when something is different from that baseline: a commit, a staged edit, an unstaged edit, or a new file. A clean `git status` does not skip the review if those commits came after the baseline.
 
 From a temporary board, after tagging the helper `review`:
 
@@ -71,7 +73,7 @@ $ agentcoop review mode changes --as cursor --project demo
 Review is on when project files change.
 ```
 
-When review applies, the driver posts the report with `Status: review` and sends a review request. The request carries the report and a diff. The diff is a shared file, so the Claude desktop app can open it. A folder that is not a git repository gets a note that it is not a repository.
+When review applies, the driver posts the report with `Status: review` and sends a review request. The request carries the report and the change since the baseline, including the text of new files that fit the share limit. Those files are shared, so the Claude desktop app can open them.
 
 The helper answers with one verdict:
 
@@ -79,7 +81,7 @@ The helper answers with one verdict:
 * `changes`, with what is wrong or missing
 * `cannot_verify`, with the evidence that is missing
 
-On `changes` or `cannot_verify`, the driver fixes the report and asks again. It may disagree, and the reviewer answers that reply. On `approve`, the driver posts `Status: done`. Only then does the task count as done.
+On `changes` or `cannot_verify`, the driver fixes the report and asks again. It may disagree, and the reviewer answers that reply. On `approve`, the driver posts `Status: done` with a line `Task: <the reviewed progress file>`. That approval covers only that task, and only while the project still matches the reviewed change. A later task, or any edit after the approval, needs a new review. An empty progress update is not saved.
 
 The reviewer checks each claim against its evidence, every Asked item against the diff, that every surprise is explained, and that each risk is acceptable. "Cannot verify" is a good answer. Do not approve to be agreeable.
 

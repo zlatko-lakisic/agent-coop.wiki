@@ -48,7 +48,9 @@ $ agentcoop progress list --as cursor --project demo
 
 ## Done means verified
 
-Added in 0.2.9. The last update uses `Status: done` or `Status: review` and includes Asked, Claims, Not verified, Surprises, and Risks. `agentcoop progress template --done` prints a blank report.
+Added in 0.2.9. The last update uses `Status: done` or `Status: review` and includes Asked, Claims, Not verified, Surprises, and Risks. `agentcoop progress template --done` prints a blank report. Status: done names the reviewed progress file on a line `Task:`.
+
+The first progress update records a baseline. A commit after that still counts as a change. One approval covers that task only. An empty progress update is refused.
 
 When review applies, Status done waits for a helper's approval. Say "Continue the co-op work here" in a new driver chat to read the context, the latest progress, open reviews, and open requests. Finished parts stay finished.
 
