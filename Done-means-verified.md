@@ -63,7 +63,7 @@ The project setting is `off`, `changes`, or `always`.
 
 When a helper's profile has the tag `review`, and you have not chosen a setting, the mode is `changes`. Otherwise it is `off`. A helper note that says "reviews" does not turn this on. The tag does.
 
-The first progress update of a task records a baseline. In a git repository that is the current commit and the untracked files. In any other folder it is each file's path, size, and modified time. `changes` applies when something is different from that baseline: a commit, a staged edit, an unstaged edit, or a new file. A clean `git status` does not skip the review if those commits came after the baseline.
+The fingerprint is taken when the project is added and when a task is closed. It is not taken on a progress update. One SHA-256 is stored for each project file. A file is read again only when its size or modified time changed. `.git`, folders named in `.gitignore`, common build and dependency folders, and Agent Co-op's own installed files are left out. A git repository and any other folder use the same check. `changes` applies when the current fingerprint differs from the last closed one. A commit does not hide that.
 
 From a temporary board, after tagging the helper `review`:
 
@@ -73,7 +73,7 @@ $ agentcoop review mode changes --as cursor --project demo
 Review is on when project files change.
 ```
 
-When review applies, the driver posts the report with `Status: review` and sends a review request. The request carries the report and the change since the baseline, including the text of new files that fit the share limit. Those files are shared, so the Claude desktop app can open them.
+When review applies, the driver posts the report with `Status: review` and sends a review request. The request lists files added, changed, and deleted, with the text of changed files that fit the share limit, and a git diff when there is one. Those files are shared, so the Claude desktop app can open them.
 
 The helper answers with one verdict:
 
@@ -81,7 +81,7 @@ The helper answers with one verdict:
 * `changes`, with what is wrong or missing
 * `cannot_verify`, with the evidence that is missing
 
-On `changes` or `cannot_verify`, the driver fixes the report and asks again. It may disagree, and the reviewer answers that reply. On `approve`, the driver posts `Status: done` with a line `Task: <the reviewed progress file>`. That approval covers only that task, and only while the project still matches the reviewed change. A later task, or any edit after the approval, needs a new review. An empty progress update is not saved.
+On `changes` or `cannot_verify`, the driver fixes the report and asks again. It may disagree, and the reviewer answers that reply. On `approve`, the driver posts `Status: done` with a line `Task: <the reviewed progress file>`. That approval covers only that task, and only while the fingerprint still matches. A later task, or any edit after the approval, needs a new review. Turning review off asks you to type the word review. A message on the board cannot do that, and it cannot write an approval that counts. An empty progress update is not saved.
 
 The reviewer checks each claim against its evidence, every Asked item against the diff, that every surprise is explained, and that each risk is acceptable. "Cannot verify" is a good answer. Do not approve to be agreeable.
 
