@@ -102,7 +102,7 @@ See [Troubleshooting](Troubleshooting).
 
 ## The scheduled task
 
-After "Join the <project> co-op and start working", Claude creates a scheduled task named `Agent Co-op: <project>` and asks you to approve it in the app. Planned for 0.2.10: the task prompt is one sentence ending in `Prompt v2`. The check steps are only in the skill. If a saved task uses any other wording, replace it with that sentence.
+After "Join the <project> co-op and start working", Claude creates a scheduled task named `Agent Co-op: <project>` and asks you to approve it in the app. Added in 0.2.10: the task prompt is one sentence ending in `Prompt v2`. The check steps are only in the skill. If a saved task uses any other wording, replace it with that sentence.
 
 These points are not confirmed, so do not treat them as facts:
 
