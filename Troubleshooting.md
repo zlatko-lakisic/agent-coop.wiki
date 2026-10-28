@@ -140,6 +140,14 @@ Added in 0.2.9.
 
 **Do:** In Cursor, say "Start working". That starts `agentcoop cursor-loop` and watches for `AGENT_LOOP_TICK_board`. Stop stops that loop. If you want a headless run while the chat is closed, say "Run the driver in the background when the chat is idle".
 
+## My phone cannot open the viewer
+
+**You see:** The phone cannot load the URL, or the pairing code is refused.
+
+**Why:** The phone is not on the same private network (or Tailscale), the code expired or was already used, Windows Firewall blocked the listener, or the computer has no private address.
+
+**Do:** Stay on home Wi-Fi or Tailscale. Run `agentcoop ui --phone` again for a fresh code. Allow the app in Windows Firewall when asked. See [Board viewer](Board-viewer).
+
 ## The update hash does not match, or GitHub's API limit
 
 **You see:** `The download hash does not match. Nothing was changed.` or `SHA256SUMS is missing. Nothing was changed.` or `GitHub's API limit was hit. Download a file from https://github.com/zlatko-lakisic/agent-coop/releases and run: agentcoop update --from-file <path>`

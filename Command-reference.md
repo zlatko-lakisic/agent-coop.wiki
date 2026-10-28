@@ -235,6 +235,10 @@ Change a project setting
 
 Open the local viewer
 
+| Flag | Meaning |
+| --- | --- |
+| `--phone` | Also listen on a private network address so a phone can open a read-only viewer. |
+
 ## `agentcoop show-board`
 
 Open the board folder

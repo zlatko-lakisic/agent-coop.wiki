@@ -32,6 +32,7 @@
 * [Background runs](Background-runs)
 * [Permissions](Permissions)
 * [STATUS.md and the viewer](STATUS.md-and-the-viewer)
+* [Board viewer](Board-viewer)
 
 ## Keeping it running
 
