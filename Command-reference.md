@@ -354,7 +354,7 @@ Set when review is required
 | --- | --- |
 | `--as` | Agent name. |
 | `--project` | Project name. |
-| `review_mode` | Required. One of: off, changes, always. |
+| `review_mode` | One of: off, changes, always. Optional. |
 
 ## `agentcoop review request`
 
@@ -391,6 +391,19 @@ Mark the task done without approval
 ## `agentcoop resume`
 
 Show where a new chat should pick up
+
+| Flag | Meaning |
+| --- | --- |
+| `--as` | Agent name. |
+| `--project` | Project name. |
+
+## `agentcoop rejected`
+
+Clear old rejected answers
+
+## `agentcoop rejected clear`
+
+Move rejected answers aside
 
 | Flag | Meaning |
 | --- | --- |

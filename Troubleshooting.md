@@ -54,7 +54,15 @@ This page is one short section per problem: what you see, why it happens, and wh
 
 **Why:** The answer broke a send rule. A password or key is refused with: `This answer looks like it contains a password or API key, so it was not posted. Remove it and write the answer again.`
 
-**Do:** Read the `.reason.txt` file. Fix the answer in a new outbox file. Do not edit `outbox/<agent>/sent/`.
+**Do:** Read the `.reason.txt` file. Fix the answer in a new outbox file. Do not edit `outbox/<agent>/sent/`. To stop old rejected files from showing in NEW.md, run `agentcoop rejected clear --as <agent>`. They move to `outbox/<agent>/cleared/`.
+
+## The background round looks on but nothing is posted
+
+**You see:** STATUS.md says the schedule is on, and `The background round is late`. Helper files sit in `outbox/` with no `.posted.txt`.
+
+**Why:** The last round is older than three schedule intervals. cursor-loop posts the outbox while it is running. After the Cursor turn ends, a tick in a terminal does not start a new turn, and a stopped round does not post either.
+
+**Do:** Say "Start the co-op", or run `agentcoop start`. In Cursor, say "Continue the co-op work here" if a task is still open.
 
 ## A helper cannot open my attachment
 

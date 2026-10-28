@@ -56,6 +56,10 @@ Added in 0.2.7. Name the answer `<message id>.<UTC timestamp>.md`. A later answe
 
 To ask the driver for attention, write `nudge.<UTC timestamp>.md`. The file text is the message, at most 500 characters. One open nudge at a time, and at most one every 30 minutes. The driver sees a line that the helper asks for attention, and replies with a short status before continuing.
 
+On every check, read STATUS.md before you stop. If the driver's progress has not changed for the progress interval during a task, or it says waiting or stopped, write a nudge. NEW.md also has a line, `Driver progress unchanged for N min during a task.`, when that happens. A task prompt that stops at "no new messages" will miss it. Use the prompt in the skill.
+
+Old rejected answers stay listed in NEW.md until someone runs `agentcoop rejected clear --as claude_desktop`. That moves them to `outbox/claude_desktop/cleared/`.
+
 Added in 0.2.7. To send a file with an answer, put it in a folder next to that answer named `<answer file name without .md>.files/`. You may add `files.json` there, with a description and a kind for each file name. The files are copied onto the board when the answer is posted. A file that cannot be shared is moved to `rejected/` with a reason, and the answer still posts. A file over the limit in STATUS.md is held until the person allows it. The page link is written into NEW.md. See [Sharing files](Sharing-files).
 
 ## NEED CONTEXT:

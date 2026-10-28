@@ -50,6 +50,8 @@ $ agentcoop progress list --as cursor --project demo
 
 Added in 0.2.9. The last update uses `Status: done` or `Status: review` and includes Asked, Claims, Not verified, Surprises, and Risks. `agentcoop progress template --done` prints a blank report. Status: done names the reviewed progress file on a line `Task:`.
 
+Put `Status:` and `Now:` at the top of a progress file, before any heading. If a working update is older than the progress interval, STATUS.md says `idle, turn ended` instead of working. NEW.md adds `Driver progress unchanged for N min during a task.` If Last round is older than three schedule intervals, STATUS.md says the background round is late. Say "Start the co-op", or run `agentcoop start`.
+
 The fingerprint of the project files is taken when the project is added and when a task is closed, not on a progress update. A commit after that still counts as a change. One approval covers that task only, while the fingerprint still matches. An empty progress update is refused.
 
 When review applies, Status done waits for a helper's approval. Say "Continue the co-op work here" in a new driver chat to read the context, the latest progress, open reviews, and open requests. Finished parts stay finished.
