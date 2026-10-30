@@ -4,23 +4,21 @@ Added in 0.2.11.
 
 Say **Open the Agent Co-op viewer** to open the local timeline on this computer. Agents do not connect to it.
 
-The page shows messages, progress, reviews, shared files, stalls, and settings. The overview rail on the right stays in view while you scroll. Live updates arrive without a refresh.
+The page shows messages, progress, reviews, shared files, stalls, and settings. Live updates arrive without a refresh.
 
-Added in 0.2.12. On a desktop or tablet, the page itself does not scroll. The left panel and the timeline each scroll on their own. Day headers stick in the timeline. Opening a card slides in a detail drawer on the right. Esc closes it.
+On a computer, the left panel, the timeline, and the overview rail each scroll on their own. Opening an event opens a detail drawer on the right. It stays in view even when you are at the bottom of the timeline.
 
 ## Time range
 
-Added in 0.2.12. Choose Last hour, Last 6 hours, Today, Last 24 hours, Last 7 days, Last 30 days, or All. Those presets always end at now, including after a reconnect. Pick two days on the calendar and set From and To times for a fixed custom range. Previous and next move the window by its length. The range is kept in the page address without the token, so a reload restores it.
-
-The count line shows how many events match the range and filters, newest first.
+Pick a preset such as Last 6 hours or Last 24 hours. That window rolls with the clock so it always ends now. Previous and next move the window by its own length. A calendar pick is a fixed custom range until you change it. The range is kept in the address bar (without the token), so a reload restores it.
 
 ## Files
 
-Added in 0.2.12. The Files tab lists every file tied to the project in the selected range: shared copies, attachments, helper drafts, outbox files, held files (named, not opened), and paths outside shareable folders (named, not opened). Filter by All, Images, Documents, or Other. Image tiles open a lightbox with prev and next.
+The Files tab lists files tied to events in the selected range: attachments, the shared folder, helper drafts, outbox files, and paths named in messages when they are inside a folder the project may share. Held files show as held and are not opened. Paths outside the allowed folders show as not shared and are not opened. Click an image for a larger preview.
 
-## Stalls and waiting
+## Stalls and updates
 
-Added in 0.2.12. When the driver is Status working and progress has gone quiet, the attention strip can say the driver stalled for a fixed number of minutes. That number does not grow on every refresh. Status waiting or blocked shows as waiting, not stalled.
+A stall card keeps the minutes from when the stall was first seen. Waiting on a helper is not a stall. An installed update is ordinary info, not a problem.
 
 ## Phone
 
