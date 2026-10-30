@@ -10,13 +10,19 @@ On a computer, the left panel, the timeline, and the overview rail each scroll o
 
 ## Time range
 
+Added in 0.2.12.
+
 Pick a preset such as Last 6 hours or Last 24 hours. That window rolls with the clock so it always ends now. Previous and next move the window by its own length. A calendar pick is a fixed custom range until you change it. The range is kept in the address bar (without the token), so a reload restores it.
 
 ## Files
 
+Added in 0.2.12.
+
 The Files tab lists files tied to events in the selected range: attachments, the shared folder, helper drafts, outbox files, and paths named in messages when they are inside a folder the project may share. Held files show as held and are not opened. Paths outside the allowed folders show as not shared and are not opened. Click an image for a larger preview.
 
 ## Stalls and updates
+
+Added in 0.2.12.
 
 A stall card keeps the minutes from when the stall was first seen. Waiting on a helper is not a stall. An installed update is ordinary info, not a problem.
 
