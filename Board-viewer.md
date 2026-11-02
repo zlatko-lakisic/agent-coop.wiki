@@ -6,7 +6,7 @@ Say **Open the Agent Co-op viewer** to open the local timeline on this computer.
 
 The page shows messages, progress, reviews, shared files, stalls, and settings. Live updates arrive without a refresh.
 
-On a computer, the left panel, the timeline, and the overview rail each scroll on their own. Opening an event opens a detail drawer on the right. It stays in view even when you are at the bottom of the timeline.
+On a computer, the left panel, the timeline, and the overview rail each scroll on their own. The right-hand overview is a vertical time strip from the newest to the oldest event in your filter (not empty days past that). An orange window follows the events you can see in the middle, and drag or click on the rail jumps the middle list to that time. Opening an event opens a detail drawer on the right. It stays in view even when you are at the bottom of the timeline.
 
 ## Time range
 
@@ -18,7 +18,9 @@ Pick a preset such as Last 6 hours or Last 24 hours. That window rolls with the 
 
 Added in 0.2.12.
 
-The Files tab lists files tied to events in the selected range: attachments, the shared folder, helper drafts, outbox files, and paths named in messages when they are inside a folder the project may share. Held files show as held and are not opened. Paths outside the allowed folders show as not shared and are not opened. Click an image for a larger preview.
+The Files tab lists files tied to events in the selected range: attachments, the shared folder, helper drafts, outbox files, and paths named in messages. It is a vertical tree. The first level loads in the background after the timeline. When a note or JSON manifest can name other project files, a twist control appears; each level loads on its own with a short "Looking for linked files..." line so long catalogs stay responsive. Nested references open the same way, one level at a time, including path values and bare names such as ``scroll-1100.png`` under a ``file`` key in ``labels.json``. When a catalog gives a human label, the Files list and image preview show it: the markdown table cell before the path, or a JSON ``line`` field (with a few other label-like keys as fallback). Technical ``source`` notes stay out of the caption. On this computer, click a listed file to open it: images open in a framed preview, and other files open in a content modal. Drafts, outbox files, held non-program files, linked project paths, and other project files can open here. Programs and scripts stay closed. On the phone viewer, only already-shared copies open; drafts, held files, and linked paths stay listed without a link.
+
+The Agents tab shows a simple mark for each known tool (Cursor, Claude, Codex or ChatGPT, Gemini, Copilot, OpenCode, Cline, Goose, Ollama, LM Studio) next to the agent name.
 
 ## Stalls and updates
 
